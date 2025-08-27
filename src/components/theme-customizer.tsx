@@ -24,34 +24,97 @@ const themes = [
   { name: 'Indigo', primary: '243 83% 60%', background: '240 100% 97%' },
 ];
 
+type Theme = typeof themes[0];
+
+const setCssVariables = (theme: { [key: string]: string }) => {
+  const root = document.documentElement;
+  Object.entries(theme).forEach(([key, value]) => {
+    root.style.setProperty(key, value);
+  });
+};
+
+const parseHsl = (hsl: string): [number, number, number] => {
+  return hsl.split(' ').map(parseFloat) as [number, number, number];
+}
+
+const generateThemeColors = (primary: string, background: string) => {
+    const [pH, pS, pL] = parseHsl(primary);
+    const [bH, bS, bL] = parseHsl(background);
+    
+    // Light theme
+    const lightTheme = {
+        '--background': `${bH} ${bS}% ${bL}%`,
+        '--foreground': `0 0% 3.9%`,
+        '--card': `0 0% 100%`,
+        '--card-foreground': `0 0% 3.9%`,
+        '--popover': `0 0% 100%`,
+        '--popover-foreground': `0 0% 3.9%`,
+        '--primary': `${pH} ${pS}% ${pL}%`,
+        '--primary-foreground': `0 0% 100%`,
+        '--secondary': `${bH} ${Math.max(0, bS - 10)}% ${Math.max(0, bL - 2)}%`,
+        '--secondary-foreground': `0 0% 9%`,
+        '--muted': `${bH} ${Math.max(0, bS - 10)}% ${Math.max(0, bL - 2)}%`,
+        '--muted-foreground': `0 0% 45.1%`,
+        '--accent': `${bH} ${Math.max(0, bS - 10)}% ${Math.max(0, bL - 2)}%`,
+        '--accent-foreground': `0 0% 9%`,
+        '--border': `${bH} ${Math.max(0, bS - 5)}% ${Math.max(0, bL - 7)}%`,
+        '--input': `${bH} ${Math.max(0, bS - 5)}% ${Math.max(0, bL - 7)}%`,
+        '--ring': `${pH} ${pS}% ${pL}%`,
+    };
+
+    // Dark theme
+    const darkTheme = {
+        '--background': `222.2 84% 4.9%`,
+        '--foreground': `210 40% 98%`,
+        '--card': `222.2 84% 4.9%`,
+        '--card-foreground': `210 40% 98%`,
+        '--popover': `222.2 84% 4.9%`,
+        '--popover-foreground': `210 40% 98%`,
+        '--primary': `${pH} ${pS}% ${Math.max(20, pL - 10)}%`, // Darker primary
+        '--primary-foreground': `0 0% 100%`,
+        '--secondary': `217.2 32.6% 17.5%`,
+        '--secondary-foreground': `210 40% 98%`,
+        '--muted': `217.2 32.6% 17.5%`,
+        '--muted-foreground': `215 20.2% 65.1%`,
+        '--accent': `217.2 32.6% 17.5%`,
+        '--accent-foreground': `210 40% 98%`,
+        '--border': `217.2 32.6% 17.5%`,
+        '--input': `217.2 32.6% 17.5%`,
+        '--ring': `${pH} ${pS}% ${Math.max(20, pL - 10)}%`,
+    };
+
+    return { lightTheme, darkTheme };
+};
+
+
 export function ThemeCustomizer() {
   const { resolvedTheme } = useTheme();
   const [activeTheme, setActiveTheme] = useState(themes[0]);
   const [mounted, setMounted] = useState(false);
 
+  const applyTheme = (theme: Theme) => {
+    if (typeof window !== 'undefined' && resolvedTheme) {
+        const { lightTheme, darkTheme } = generateThemeColors(theme.primary, theme.background);
+        
+        if (resolvedTheme === 'dark') {
+            setCssVariables(darkTheme);
+        } else {
+            setCssVariables(lightTheme);
+        }
+
+        localStorage.setItem('autoverse-theme', theme.name);
+        setActiveTheme(theme);
+    }
+  };
+  
   useEffect(() => {
     setMounted(true);
     const storedThemeName = localStorage.getItem('autoverse-theme');
     const storedTheme = themes.find(t => t.name === storedThemeName) || themes[0];
     applyTheme(storedTheme);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resolvedTheme]);
 
-  const applyTheme = (theme: typeof themes[0]) => {
-    if (typeof window !== 'undefined' && resolvedTheme) {
-        const root = document.documentElement;
-        if (resolvedTheme === 'dark') {
-            // In dark mode, we'll lower the lightness of the primary color
-            const [h, s] = theme.primary.split(' ').map(parseFloat);
-            root.style.setProperty('--primary', `${h} ${s}% 42%`);
-            // Dark mode background is handled by globals.css, so we don't set it here
-        } else {
-            root.style.setProperty('--primary', theme.primary);
-            root.style.setProperty('--background', theme.background);
-        }
-        localStorage.setItem('autoverse-theme', theme.name);
-        setActiveTheme(theme);
-    }
-  };
 
   if (!mounted) return null; // Prevent hydration mismatch
 
