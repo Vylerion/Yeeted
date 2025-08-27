@@ -61,6 +61,10 @@ export default function AuthPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
+                  <Label htmlFor="name-up">Full Name</Label>
+                  <Input id="name-up" type="text" placeholder="John Doe" required />
+                </div>
+                <div className="space-y-2">
                   <Label htmlFor="email-up">Email</Label>
                   <Input id="email-up" type="email" placeholder="m@example.com" required />
                 </div>
