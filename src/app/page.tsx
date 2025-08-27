@@ -21,7 +21,7 @@ export default function Home() {
             alt="Luxury car driving on a scenic road"
             data-ai-hint="luxury car"
             fill
-            className="object-cover"
+            className="object-cover animate-zoom-in"
             priority
           />
           <div className="relative z-20 container px-4">
@@ -52,7 +52,7 @@ export default function Home() {
                   alt="Modern car dealership interior"
                   data-ai-hint="dealership interior"
                   fill
-                  className="object-cover"
+                  className="object-cover animate-fade-in"
                 />
               </div>
             </div>
