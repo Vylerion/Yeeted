@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { AnimatedImage } from '@/components/animated-image';
 
 export default function Home() {
   return (
@@ -47,12 +48,12 @@ export default function Home() {
                 </p>
               </div>
               <div className="relative h-80 rounded-lg overflow-hidden shadow-xl">
-                <Image
+                <AnimatedImage
                   src="https://placehold.co/600x400.png"
                   alt="Modern car dealership interior"
                   data-ai-hint="dealership interior"
                   fill
-                  className="object-cover animate-fade-in"
+                  className="object-cover"
                 />
               </div>
             </div>
