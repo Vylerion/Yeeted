@@ -4,10 +4,11 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft, Star, ThumbsUp, Wrench, Handshake } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { AnimatedImage } from '@/components/animated-image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function Home() {
   return (
@@ -18,7 +19,7 @@ export default function Home() {
         <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
           <div className="absolute inset-0 bg-black/50 z-10" />
           <Image
-            src="https://placehold.co/1920x1080.png"
+            src="https://picsum.photos/1920/1080"
             alt="Luxury car driving on a scenic road"
             data-ai-hint="luxury car"
             fill
@@ -49,7 +50,7 @@ export default function Home() {
               </div>
               <div className="relative h-80 rounded-lg overflow-hidden shadow-xl">
                 <AnimatedImage
-                  src="https://placehold.co/600x400.png"
+                  src="https://picsum.photos/600/400"
                   alt="Modern car dealership interior"
                   data-ai-hint="dealership interior"
                   fill
@@ -90,8 +91,93 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Featured Vehicles Section */}
+        <section id="featured" className="py-16 md:py-24 bg-card">
+            <div className="container px-4">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold tracking-tight text-primary">Featured Vehicles</h2>
+                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                        Handpicked for quality, performance, and style.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <FeaturedVehicleCard
+                        imageSrc="https://picsum.photos/600/400"
+                        imageHint="electric sedan"
+                        name="2023 Tesla Model S Plaid"
+                        price="$89,990"
+                    />
+                    <FeaturedVehicleCard
+                        imageSrc="https://picsum.photos/600/400"
+                        imageHint="sports car"
+                        name="2024 Porsche 911 GT3"
+                        price="$182,900"
+                    />
+                    <FeaturedVehicleCard
+                        imageSrc="https://picsum.photos/600/400"
+                        imageHint="electric suv"
+                        name="2023 Ford Mustang Mach-E"
+                        price="$45,995"
+                    />
+                </div>
+                 <div className="text-center mt-12">
+                    <Button asChild size="lg">
+                        <Link href="/buy">View All Inventory</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
+
+        {/* Why Choose Us Section */}
+        <section id="why-us" className="py-16 md:py-24">
+          <div className="container px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tight text-primary">Why Choose AutoVerse?</h2>
+              <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                Experience the difference with our commitment to excellence.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <BenefitCard icon={<ThumbsUp className="w-8 h-8"/>} title="Quality Assurance" description="Every vehicle undergoes a rigorous inspection to ensure it meets our high standards." />
+              <BenefitCard icon={<Handshake className="w-8 h-8"/>} title="Transparent Pricing" description="No hidden fees. We believe in honest, upfront pricing for a hassle-free experience." />
+              <BenefitCard icon={<Wrench className="w-8 h-8"/>} title="Expert Service" description="Our team of certified technicians is here to provide top-tier maintenance and support." />
+              <BenefitCard icon={<ShieldCheck className="w-8 h-8"/>} title="Customer-Centric" description="Your satisfaction is our priority. We're dedicated to providing personalized service." />
+            </div>
+          </div>
+        </section>
+
+
+        {/* Testimonials Section */}
+        <section id="testimonials" className="py-16 md:py-24 bg-card">
+            <div className="container px-4">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold tracking-tight text-primary">What Our Customers Say</h2>
+                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                        Real stories from satisfied drivers.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <TestimonialCard
+                        quote="The entire process was incredibly smooth and transparent. I found the perfect car at a great price. Highly recommend AutoVerse!"
+                        author="Sarah J."
+                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026024d"
+                    />
+                    <TestimonialCard
+                        quote="I've never had a better car buying experience. The staff was friendly, knowledgeable, and not pushy at all. A+"
+                        author="Michael B."
+                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026704d"
+                    />
+                    <TestimonialCard
+                        quote="Selling my car through AutoVerse was a breeze. They gave me a fair offer instantly, and the paperwork was handled professionally."
+                        author="Emily K."
+                        avatar="https://i.pravatar.cc/150?u=a04258114e29026702d"
+                    />
+                </div>
+            </div>
+        </section>
+
         {/* Contact Us Section */}
-        <section id="contact" className="py-16 md:py-24 bg-card">
+        <section id="contact" className="py-16 md:py-24">
           <div className="container px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold tracking-tight text-primary">Feedback & Help</h2>
@@ -124,4 +210,59 @@ function ServiceCard({ icon, title, description }: { icon: ReactNode; title: str
       </CardContent>
     </Card>
   );
+}
+
+function FeaturedVehicleCard({ imageSrc, imageHint, name, price }: { imageSrc: string; imageHint: string; name: string; price: string }) {
+    return (
+        <Card className="overflow-hidden group">
+            <div className="relative aspect-video overflow-hidden">
+                <AnimatedImage
+                    src={imageSrc}
+                    alt={name}
+                    data-ai-hint={imageHint}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+            </div>
+            <CardHeader>
+                <CardTitle>{name}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-2xl font-bold text-primary">{price}</p>
+                <Button className="w-full mt-4">View Details</Button>
+            </CardContent>
+        </Card>
+    );
+}
+
+function BenefitCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
+  return (
+    <div className="text-center">
+        <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit text-primary mb-4">
+            {icon}
+        </div>
+        <h3 className="text-xl font-bold">{title}</h3>
+        <p className="mt-2 text-muted-foreground">{description}</p>
+    </div>
+  );
+}
+
+function TestimonialCard({ quote, author, avatar }: { quote: string; author: string; avatar: string }) {
+    return (
+        <Card className="p-6 flex flex-col items-center text-center">
+            <p className="text-muted-foreground italic mb-4">"{quote}"</p>
+            <div className="flex items-center gap-4">
+                <Avatar>
+                    <AvatarImage src={avatar} alt={author} />
+                    <AvatarFallback>{author.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                    <p className="font-semibold">{author}</p>
+                    <div className="flex text-yellow-500">
+                        {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+                    </div>
+                </div>
+            </div>
+        </Card>
+    );
 }
