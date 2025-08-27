@@ -15,7 +15,7 @@ export function Footer() {
         <div className="flex items-center gap-4 text-sm font-medium flex-wrap justify-center">
           <Link href="/#about" className="text-muted-foreground transition-colors hover:text-foreground">About</Link>
           <Link href="/#mission" className="text-muted-foreground transition-colors hover:text-foreground">Mission</Link>
-          <Link href="/#services" className="text-muted-foreground transition-colors hover:text-foreground">Services</Link>
+          <Link href="/experience" className="text-muted-foreground transition-colors hover:text-foreground">Services</Link>
           <Link href="/#featured" className="text-muted-foreground transition-colors hover:text-foreground">Featured</Link>
           <Link href="/#why-us" className="text-muted-foreground transition-colors hover:text-foreground">Why Us</Link>
           <Link href="/#testimonials" className="text-muted-foreground transition-colors hover:text-foreground">Testimonials</Link>

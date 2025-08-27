@@ -22,7 +22,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
             <Link href="/#about" className="text-foreground/60 transition-colors hover:text-foreground/80">About</Link>
-            <Link href="/#services" className="text-foreground/60 transition-colors hover:text-foreground/80">Services</Link>
+            <Link href="/experience" className="text-foreground/60 transition-colors hover:text-foreground/80">Services</Link>
             <Link href="/#featured" className="text-foreground/60 transition-colors hover:text-foreground/80">Featured</Link>
             <Link href="/#testimonials" className="text-foreground/60 transition-colors hover:text-foreground/80">Testimonials</Link>
             <Link href="/#contact" className="text-foreground/60 transition-colors hover:text-foreground/80">Contact</Link>
@@ -43,7 +43,7 @@ export function Header() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild><Link href="/#about">About</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="/#services">Services</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/experience">Services</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link href="/#featured">Featured</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link href="/#testimonials">Testimonials</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link href="/#contact">Contact</Link></DropdownMenuItem>
