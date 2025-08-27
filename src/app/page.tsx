@@ -73,7 +73,7 @@ export default function Home() {
             </p>
           </div>
         </AnimatedSection>
-
+        
         {/* Why Choose Us Section */}
         <AnimatedSection as="section" id="why-us" className="py-16 md:py-24">
           <div className="container px-4">
@@ -91,9 +91,9 @@ export default function Home() {
             </div>
           </div>
         </AnimatedSection>
-
+        
         {/* Services Section */}
-        <AnimatedSection as="section" id="services" className="py-16 md:py-24">
+        <AnimatedSection as="section" id="services" className="py-16 md:py-24 bg-card">
           <div className="container px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold tracking-tight text-primary">Our Services</h2>
@@ -111,9 +111,9 @@ export default function Home() {
             </div>
           </div>
         </AnimatedSection>
-        
+
         {/* Top Picks Section */}
-        <AnimatedSection as="section" id="featured" className="py-16 md:py-24 bg-card">
+        <AnimatedSection as="section" id="featured" className="py-16 md:py-24">
             <div className="container px-4">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold tracking-tight text-primary">Top Picks of the Month</h2>
@@ -153,9 +153,9 @@ export default function Home() {
                 </div>
             </div>
         </AnimatedSection>
-
+        
         {/* Testimonials Section */}
-        <AnimatedSection as="section" id="testimonials" className="py-16 md:py-24">
+        <AnimatedSection as="section" id="testimonials" className="py-16 md:py-24 bg-card">
             <div className="container px-4">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold tracking-tight text-primary">What Our Customers Say</h2>
@@ -178,6 +178,21 @@ export default function Home() {
                         quote="Selling my car through AutoVerse was a breeze. They gave me a fair offer instantly, and the paperwork was handled professionally."
                         author="Emily K."
                         avatar="https://i.pravatar.cc/150?u=a04258114e29026702d"
+                    />
+                    <TestimonialCard
+                        quote="The financing options were flexible and easy to understand. I got a great rate, and the team was super helpful throughout the process."
+                        author="David L."
+                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026705d"
+                    />
+                    <TestimonialCard
+                        quote="I was hesitant to buy a car online, but AutoVerse exceeded all my expectations. The virtual tour was fantastic, and the car was even better in person."
+                        author="Jessica P."
+                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026706d"
+                    />
+                    <TestimonialCard
+                        quote="Top-notch service from start to finish. They handled my trade-in seamlessly and gave me a great deal on my new SUV. I'll be back for my next purchase!"
+                        author="Chris T."
+                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026707d"
                     />
                 </div>
             </div>

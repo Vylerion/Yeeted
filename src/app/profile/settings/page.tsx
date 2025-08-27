@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Globe, Wallet, Megaphone, Trash2 } from 'lucide-react';
+import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Globe, Wallet, Megaphone, Trash2, Palette } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
+import { ThemeCustomizer } from '@/components/theme-customizer';
 
 export default function SettingsPage() {
   return (
@@ -76,6 +77,14 @@ export default function SettingsPage() {
                     <CardDescription>Manage your account settings and preferences.</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-8">
+                    {/* Theme Customizer */}
+                    <div>
+                      <h3 className="font-semibold mb-4 flex items-center gap-2"><Palette className="w-5 h-5" /> Theme</h3>
+                      <ThemeCustomizer />
+                    </div>
+
+                    <Separator />
+
                     {/* Language & Region */}
                     <div>
                       <h3 className="font-semibold mb-4 flex items-center gap-2"><Globe className="w-5 h-5" /> Language & Region</h3>
