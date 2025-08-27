@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut } from 'lucide-react';
+import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, KeyRound, Smartphone, ShieldAlert, MapPin, PersonStanding } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { AnimatedSection } from '@/components/animated-section';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 
 export default function SecurityPage() {
   return (
@@ -67,11 +68,11 @@ export default function SecurityPage() {
 
             {/* Right Column: Main Content */}
             <div className="md:col-span-2 space-y-8">
-              <AnimatedSection>
+               <AnimatedSection>
                  <Card>
                   <CardHeader>
-                    <CardTitle>Security</CardTitle>
-                    <CardDescription>Manage your account security settings.</CardDescription>
+                    <CardTitle className="flex items-center gap-2"><KeyRound className="w-5 h-5"/>Change Password</CardTitle>
+                    <CardDescription>Update your password for enhanced security.</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                      <div className="space-y-2">
@@ -87,6 +88,45 @@ export default function SecurityPage() {
                       <Input id="confirm-password" type="password" />
                     </div>
                     <Button>Update Password</Button>
+                  </CardContent>
+                </Card>
+              </AnimatedSection>
+
+               <AnimatedSection>
+                 <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Smartphone className="w-5 h-5"/>Two-Factor Authentication</CardTitle>
+                    <CardDescription>Add an extra layer of security to your account.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex items-center justify-between">
+                    <Label htmlFor="2fa-switch">Enable 2FA</Label>
+                    <Switch id="2fa-switch" />
+                  </CardContent>
+                </Card>
+              </AnimatedSection>
+
+               <AnimatedSection>
+                 <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><PersonStanding className="w-5 h-5"/>Parental Guidance</CardTitle>
+                    <CardDescription>Manage content and feature restrictions for family members.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex items-center justify-between">
+                    <Label htmlFor="parental-switch">Enable Parental Guidance</Label>
+                    <Switch id="parental-switch" />
+                  </CardContent>
+                </Card>
+              </AnimatedSection>
+              
+               <AnimatedSection>
+                 <Card>
+                  <CardHeader>
+                    <CardTitle>Security Actions</CardTitle>
+                    <CardDescription>Report suspicious activity or track your vehicle's location.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Button variant="outline"><ShieldAlert className="w-4 h-4 mr-2"/>Report a Scam</Button>
+                    <Button variant="outline"><MapPin className="w-4 h-4 mr-2"/>Track Vehicle</Button>
                   </CardContent>
                 </Card>
               </AnimatedSection>
