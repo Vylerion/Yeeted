@@ -1,7 +1,7 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft, Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ReactNode } from 'react';
 
 const options = [
@@ -9,37 +9,49 @@ const options = [
     href: '/buy',
     icon: <Car className="w-10 h-10" />,
     title: 'Buy a Car',
-    description: 'Browse our extensive inventory to find your next vehicle.',
+    description: 'Browse our extensive inventory to find your next vehicle. From luxury sedans to rugged trucks, we have something for every taste and budget. Our user-friendly search filters make it easy to find exactly what you\'re looking for.',
+    imageSrc: 'https://picsum.photos/600/400',
+    imageHint: 'car dealership',
   },
   {
     href: '#',
     icon: <Tag className="w-10 h-10" />,
     title: 'Sell Your Car',
-    description: 'Get a fair and transparent offer for your car today.',
+    description: 'Get a fair, transparent, and instant offer for your car. Our hassle-free process ensures you get the best value for your vehicle without the stress of private sales. We handle all the paperwork for a seamless experience.',
+    imageSrc: 'https://picsum.photos/600/400',
+    imageHint: 'car keys sale',
   },
   {
     href: '#',
     icon: <ArrowRightLeft className="w-10 h-10" />,
     title: 'Swap Your Car',
-    description: 'Easily trade in your current vehicle for a new ride.',
+    description: 'Easily trade in your current vehicle for a new ride. We offer competitive trade-in values to make upgrading to your next car more affordable than ever. Explore our inventory and see how much you can save.',
+    imageSrc: 'https://picsum.photos/600/400',
+    imageHint: 'car trade',
   },
   {
     href: '#',
     icon: <Banknote className="w-10 h-10" />,
     title: 'Finance',
-    description: 'Discover competitive financing solutions tailored for you.',
+    description: 'Discover competitive financing solutions tailored for you. Our team of experts works with multiple lenders to secure the best rates and terms, regardless of your credit history. Get pre-approved in minutes.',
+    imageSrc: 'https://picsum.photos/600/400',
+    imageHint: 'car finance',
   },
   {
     href: '#',
     icon: <ShieldCheck className="w-10 h-10" />,
     title: 'Insure',
-    description: 'Protect your vehicle with our reliable insurance options.',
+    description: 'Protect your vehicle with our reliable insurance options. We partner with top insurance providers to offer comprehensive coverage that gives you peace of mind on the road. Get a quote and compare plans easily.',
+    imageSrc: 'https://picsum.photos/600/400',
+    imageHint: 'car insurance',
   },
   {
     href: '#',
     icon: <KeyRound className="w-10 h-10" />,
     title: 'Rent / Lease',
-    description: 'Flexible rental and leasing plans to fit your lifestyle.',
+    description: 'Flexible rental and leasing plans to fit your lifestyle. Whether you need a car for a weekend getaway or a long-term lease, we have a variety of options to suit your needs and budget. Drive a new car without the commitment.',
+    imageSrc: 'https://picsum.photos/600/400',
+    imageHint: 'car rental',
   },
 ];
 
@@ -67,14 +79,14 @@ export default function ExperiencePage() {
       <main className="flex-1 py-12 md:py-20">
         <div className="container px-4">
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-primary">Choose Your Experience</h1>
-            <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-              Your automotive journey starts here. Select an option below to begin.
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-primary">Our Services</h1>
+            <p className="mt-4 text-lg max-w-3xl mx-auto text-muted-foreground">
+              Your automotive journey starts here. Explore our comprehensive services designed to meet all your needs.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {options.map((option) => (
-              <OptionCard key={option.title} {...option} />
+          <div className="space-y-16">
+            {options.map((option, index) => (
+              <ServiceSection key={option.title} {...option} reverse={index % 2 !== 0} />
             ))}
           </div>
         </div>
@@ -83,20 +95,30 @@ export default function ExperiencePage() {
   );
 }
 
-function OptionCard({ href, icon, title, description }: { href: string; icon: ReactNode; title: string; description: string }) {
+function ServiceSection({ href, icon, title, description, imageSrc, imageHint, reverse }: { href: string; icon: ReactNode; title: string; description: string; imageSrc: string; imageHint: string; reverse?: boolean }) {
   return (
-    <Link href={href} className="group block">
-      <Card className="h-full flex flex-col text-center items-center p-6 transition-all duration-300 group-hover:shadow-xl group-hover:border-primary group-hover:-translate-y-2">
-        <div className="text-primary mb-4">
+    <section className="grid md:grid-cols-2 gap-12 items-center">
+      <div className={`relative h-80 rounded-lg overflow-hidden shadow-xl ${reverse ? 'md:order-last' : ''}`}>
+        <Image
+          src={imageSrc}
+          alt={title}
+          data-ai-hint={imageHint}
+          fill
+          className="object-cover"
+        />
+      </div>
+      <div className="flex flex-col items-start text-left">
+        <div className="text-primary mb-4 p-3 bg-primary/10 rounded-full">
           {icon}
         </div>
-        <CardHeader className="p-0">
-          <CardTitle>{title}</CardTitle>
-        </CardHeader>
-        <CardContent className="p-0 mt-2 flex-1">
-          <CardDescription>{description}</CardDescription>
-        </CardContent>
-      </Card>
-    </Link>
+        <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
+        <p className="mt-4 text-lg text-muted-foreground">{description}</p>
+        <Button asChild className="mt-6">
+          <Link href={href}>
+            Learn More
+          </Link>
+        </Button>
+      </div>
+    </section>
   );
 }
