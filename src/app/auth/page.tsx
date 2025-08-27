@@ -68,7 +68,9 @@ export default function AuthPage() {
                   <Label htmlFor="password-up">Password</Label>
                   <Input id="password-up" type="password" required />
                 </div>
-                <Button type="submit" className="w-full">Create Account</Button>
+                <Button asChild type="submit" className="w-full">
+                  <Link href="/profile">Create Account</Link>
+                </Button>
                 <div className="relative my-4">
                   <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t" />
@@ -102,7 +104,9 @@ export default function AuthPage() {
                   <Label htmlFor="password-in">Password</Label>
                   <Input id="password-in" type="password" required />
                 </div>
-                <Button type="submit" className="w-full">Sign In</Button>
+                <Button asChild type="submit" className="w-full">
+                  <Link href="/profile">Sign In</Link>
+                </Button>
                 <div className="relative my-4">
                   <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t" />
