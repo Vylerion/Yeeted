@@ -1,9 +1,13 @@
 import Link from 'next/link';
-import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut } from 'lucide-react';
+import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Globe, Wallet, Megaphone, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { AnimatedSection } from '@/components/animated-section';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { Separator } from '@/components/ui/separator';
 
 export default function SettingsPage() {
   return (
@@ -68,11 +72,78 @@ export default function SettingsPage() {
               <AnimatedSection>
                  <Card>
                   <CardHeader>
-                    <CardTitle>Settings</CardTitle>
-                    <CardDescription>Manage your account settings.</CardDescription>
+                    <CardTitle>General Settings</CardTitle>
+                    <CardDescription>Manage your account settings and preferences.</CardDescription>
                   </CardHeader>
-                  <CardContent>
-                    <p>General account settings will be available here.</p>
+                  <CardContent className="space-y-8">
+                    {/* Language & Region */}
+                    <div>
+                      <h3 className="font-semibold mb-4 flex items-center gap-2"><Globe className="w-5 h-5" /> Language & Region</h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="language">Language</Label>
+                          <Select defaultValue="en">
+                            <SelectTrigger id="language">
+                              <SelectValue placeholder="Select language" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="en">English</SelectItem>
+                              <SelectItem value="es">Español</SelectItem>
+                              <SelectItem value="fr">Français</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="currency">Currency</Label>
+                          <Select defaultValue="usd">
+                            <SelectTrigger id="currency">
+                              <SelectValue placeholder="Select currency" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="usd">USD</SelectItem>
+                              <SelectItem value="eur">EUR</SelectItem>
+                              <SelectItem value="gbp">GBP</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Separator />
+                    
+                    {/* Communication Preferences */}
+                    <div>
+                      <h3 className="font-semibold mb-4 flex items-center gap-2"><Megaphone className="w-5 h-5" /> Communication Preferences</h3>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <Label htmlFor="newsletter" className="flex flex-col gap-1">
+                            <span>Email Newsletter</span>
+                            <span className="font-normal text-muted-foreground text-sm">Receive updates and news from AutoVerse.</span>
+                          </Label>
+                          <Switch id="newsletter" defaultChecked />
+                        </div>
+                        <div className="flex items-center justify-between">
+                           <Label htmlFor="promotions" className="flex flex-col gap-1">
+                            <span>Promotional Offers</span>
+                            <span className="font-normal text-muted-foreground text-sm">Get notified about special deals and offers.</span>
+                          </Label>
+                          <Switch id="promotions" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <Separator />
+
+                    {/* Account Management */}
+                    <div>
+                      <h3 className="font-semibold mb-4 flex items-center gap-2"><Trash2 className="w-5 h-5" /> Account Management</h3>
+                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <Button variant="outline">Deactivate Account</Button>
+                          <Button variant="destructive">Delete Account</Button>
+                       </div>
+                       <p className="text-sm text-muted-foreground mt-2">Permanently delete your account and all associated data. This action cannot be undone.</p>
+                    </div>
+
                   </CardContent>
                 </Card>
               </AnimatedSection>
