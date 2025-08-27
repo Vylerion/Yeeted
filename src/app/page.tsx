@@ -9,6 +9,7 @@ import { Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft, Star, Thumbs
 import type { ReactNode } from 'react';
 import { AnimatedImage } from '@/components/animated-image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { AnimatedSection } from '@/components/animated-section';
 
 export default function Home() {
   return (
@@ -36,7 +37,7 @@ export default function Home() {
         </section>
 
         {/* About Us Section */}
-        <section id="about" className="py-16 md:py-24">
+        <AnimatedSection as="section" id="about" className="py-16 md:py-24">
           <div className="container px-4">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
@@ -59,20 +60,20 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
+        </AnimatedSection>
 
         {/* Our Mission Section */}
-        <section id="mission" className="py-16 md:py-24 bg-card">
+        <AnimatedSection as="section" id="mission" className="py-16 md:py-24 bg-card">
           <div className="container px-4 text-center">
             <h2 className="text-3xl font-bold tracking-tight text-primary">Our Mission</h2>
             <p className="mt-4 text-lg max-w-3xl mx-auto text-muted-foreground">
               Our mission is to empower you with choice, convenience, and confidence. We believe that buying or managing a car should be an exciting and enjoyable process, not a stressful one. We are committed to integrity, innovation, and exceptional customer service.
             </p>
           </div>
-        </section>
+        </AnimatedSection>
 
         {/* Services Section */}
-        <section id="services" className="py-16 md:py-24">
+        <AnimatedSection as="section" id="services" className="py-16 md:py-24">
           <div className="container px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold tracking-tight text-primary">Our Services</h2>
@@ -89,10 +90,10 @@ export default function Home() {
               <ServiceCard icon={<KeyRound className="w-8 h-8"/>} title="Rent / Lease" description="Enjoy the freedom of a car without the long-term commitment." />
             </div>
           </div>
-        </section>
+        </AnimatedSection>
 
         {/* Featured Vehicles Section */}
-        <section id="featured" className="py-16 md:py-24 bg-card">
+        <AnimatedSection as="section" id="featured" className="py-16 md:py-24 bg-card">
             <div className="container px-4">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold tracking-tight text-primary">Featured Vehicles</h2>
@@ -126,10 +127,10 @@ export default function Home() {
                     </Button>
                 </div>
             </div>
-        </section>
+        </AnimatedSection>
 
         {/* Why Choose Us Section */}
-        <section id="why-us" className="py-16 md:py-24">
+        <AnimatedSection as="section" id="why-us" className="py-16 md:py-24">
           <div className="container px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold tracking-tight text-primary">Why Choose AutoVerse?</h2>
@@ -144,11 +145,11 @@ export default function Home() {
               <BenefitCard icon={<ShieldCheck className="w-8 h-8"/>} title="Customer-Centric" description="Your satisfaction is our priority. We're dedicated to providing personalized service." />
             </div>
           </div>
-        </section>
+        </AnimatedSection>
 
 
         {/* Testimonials Section */}
-        <section id="testimonials" className="py-16 md:py-24 bg-card">
+        <AnimatedSection as="section" id="testimonials" className="py-16 md:py-24 bg-card">
             <div className="container px-4">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold tracking-tight text-primary">What Our Customers Say</h2>
@@ -174,10 +175,10 @@ export default function Home() {
                     />
                 </div>
             </div>
-        </section>
+        </AnimatedSection>
 
         {/* Contact Us Section */}
-        <section id="contact" className="py-16 md:py-24">
+        <AnimatedSection as="section" id="contact" className="py-16 md:py-24">
           <div className="container px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold tracking-tight text-primary">Feedback & Help</h2>
@@ -189,7 +190,7 @@ export default function Home() {
               <ContactForm />
             </div>
           </div>
-        </section>
+        </AnimatedSection>
       </main>
       <Footer />
     </div>
