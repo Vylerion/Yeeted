@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Car, User, Mail, Bell, CreditCard, Shield, Settings, LogOut, CarIcon, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, CarIcon, ShieldCheck, Heart, History, Store } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
 
 export default function ProfilePage() {
   return (
@@ -60,26 +58,66 @@ export default function ProfilePage() {
                   </nav>
                 </CardContent>
               </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Store className="w-5 h-5" />
+                    Dealer Account
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription>Upgrade to a dealer account to list and manage your own inventory.</CardDescription>
+                  <Button className="w-full mt-4">Upgrade Now</Button>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Right Column: Main Content */}
             <div className="md:col-span-2 space-y-8">
                <Card>
                 <CardHeader>
-                  <CardTitle>My Garage</CardTitle>
-                  <CardDescription>The vehicles you own or have saved.</CardDescription>
+                  <CardTitle className="flex items-center gap-2">
+                    <History className="w-5 h-5" />
+                    Vehicle History
+                    </CardTitle>
+                  <CardDescription>A record of your vehicle transactions.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
+                    <h3 className="font-semibold text-lg">Recently Purchased</h3>
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                         <div className="flex items-center gap-4">
                             <Image src="https://picsum.photos/200/100" alt="Porsche 911" data-ai-hint="sports car" width={100} height={50} className="rounded-md object-cover" />
                             <div>
-                                <h3 className="font-semibold">2024 Porsche 911 GT3</h3>
-                                <p className="text-sm text-muted-foreground">Owned since: July 2024</p>
+                                <h4 className="font-semibold">2024 Porsche 911 GT3</h4>
+                                <p className="text-sm text-muted-foreground">Purchased: July 2024</p>
                             </div>
                         </div>
                         <Button variant="outline">Manage</Button>
                     </div>
+                    <h3 className="font-semibold text-lg mt-6">Recently Sold</h3>
+                     <div className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="flex items-center gap-4">
+                             <Image src="https://picsum.photos/200/100" alt="Jeep Wrangler" data-ai-hint="offroad suv" width={100} height={50} className="rounded-md object-cover" />
+                            <div>
+                                <h4 className="font-semibold">2021 Jeep Wrangler</h4>
+                                <p className="text-sm text-muted-foreground">Sold: June 2024</p>
+                            </div>
+                        </div>
+                        <Button variant="outline">View Transaction</Button>
+                    </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                        <Heart className="w-5 h-5" />
+                        My Wishlist
+                    </CardTitle>
+                    <CardDescription>Vehicles you are interested in.</CardDescription>
+                </CardHeader>
+                <CardContent>
                      <div className="flex items-center justify-between p-4 border rounded-lg">
                         <div className="flex items-center gap-4">
                              <Image src="https://picsum.photos/200/100" alt="Tesla Model S" data-ai-hint="electric sedan" width={100} height={50} className="rounded-md object-cover" />
