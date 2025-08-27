@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Car } from 'lucide-react';
+import { ArrowLeft, Car, Heart, MapPin, Gauge, Store } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -13,9 +13,11 @@ const cars = [
     year: 2023,
     price: 89990,
     mileage: 5000,
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'electric sedan',
-    status: 'New'
+    status: 'New',
+    dealer: 'Future Motors',
+    distance: 25,
   },
   {
     id: 2,
@@ -24,9 +26,11 @@ const cars = [
     year: 2024,
     price: 182900,
     mileage: 1200,
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'sports car',
-    status: 'Low Mileage'
+    status: 'Low Mileage',
+    dealer: 'Prestige Imports',
+    distance: 15,
   },
   {
     id: 3,
@@ -35,9 +39,11 @@ const cars = [
     year: 2023,
     price: 45995,
     mileage: 8000,
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'electric suv',
-    status: 'Pre-owned'
+    status: 'Pre-owned',
+    dealer: 'All-American Auto',
+    distance: 40,
   },
   {
     id: 4,
@@ -46,9 +52,11 @@ const cars = [
     year: 2024,
     price: 87100,
     mileage: 50,
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'luxury suv',
-    status: 'New'
+    status: 'New',
+    dealer: 'Bavarian Motors',
+    distance: 5,
   },
   {
     id: 5,
@@ -57,9 +65,11 @@ const cars = [
     year: 2023,
     price: 73000,
     mileage: 15000,
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'electric truck',
-    status: 'Pre-owned'
+    status: 'Pre-owned',
+    dealer: 'Adventure Vehicles',
+    distance: 60,
   },
   {
     id: 6,
@@ -68,9 +78,11 @@ const cars = [
     year: 2023,
     price: 106500,
     mileage: 2500,
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://picsum.photos/600/400',
     aiHint: 'luxury electric',
-    status: 'Low Mileage'
+    status: 'Low Mileage',
+    dealer: 'Quattro Performance',
+    distance: 22,
   },
 ];
 
@@ -118,13 +130,31 @@ export default function BuyPage() {
                 </div>
                 <CardHeader>
                   <CardTitle>{car.year} {car.make} {car.model}</CardTitle>
-                  <CardDescription>{car.mileage.toLocaleString()} miles</CardDescription>
+                  <CardDescription>
+                    <div className="flex items-center gap-2 mt-2 text-sm text-muted-foreground">
+                        <Store className="w-4 h-4" />
+                        <span>{car.dealer}</span>
+                    </div>
+                  </CardDescription>
                 </CardHeader>
-                <CardContent className="flex-1">
-                  <p className="text-2xl font-bold text-primary">${car.price.toLocaleString()}</p>
+                <CardContent className="flex-1 space-y-4">
+                    <div className="flex justify-between items-center">
+                         <p className="text-2xl font-bold text-primary">${car.price.toLocaleString()}</p>
+                    </div>
+                     <div className="flex justify-between text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                            <Gauge className="w-4 h-4" />
+                            <span>{car.mileage.toLocaleString()} miles</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <MapPin className="w-4 h-4" />
+                            <span>{car.distance} mi away</span>
+                        </div>
+                    </div>
                 </CardContent>
-                <CardFooter>
-                  <Button className="w-full">View Details</Button>
+                <CardFooter className="grid grid-cols-2 gap-4">
+                  <Button variant="outline"><Heart className="mr-2 h-4 w-4" /> Wishlist</Button>
+                  <Button>View Details</Button>
                 </CardFooter>
               </Card>
             ))}
