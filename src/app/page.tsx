@@ -93,7 +93,25 @@ export default function Home() {
             </div>
           </div>
         </AnimatedSection>
-
+        
+        {/* Why Choose Us Section */}
+        <AnimatedSection as="section" id="why-us" className="py-16 md:py-24">
+          <div className="container px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tight text-primary">Why Choose AutoVerse?</h2>
+              <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                Experience the difference with our commitment to excellence.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <BenefitCard icon={<ThumbsUp className="w-8 h-8"/>} title="Quality Assurance" description="Every vehicle undergoes a rigorous inspection to ensure it meets our high standards." />
+              <BenefitCard icon={<Handshake className="w-8 h-8"/>} title="Transparent Pricing" description="No hidden fees. We believe in honest, upfront pricing for a hassle-free experience." />
+              <BenefitCard icon={<Wrench className="w-8 h-8"/>} title="Expert Service" description="Our team of certified technicians is here to provide top-tier maintenance and support." />
+              <BenefitCard icon={<ShieldCheck className="w-8 h-8"/>} title="Customer-Centric" description="Your satisfaction is our priority. We're dedicated to providing personalized service." />
+            </div>
+          </div>
+        </AnimatedSection>
+        
         {/* Top Picks Section */}
         <AnimatedSection as="section" id="featured" className="py-16 md:py-24 bg-card">
             <div className="container px-4">
@@ -136,27 +154,8 @@ export default function Home() {
             </div>
         </AnimatedSection>
 
-        {/* Why Choose Us Section */}
-        <AnimatedSection as="section" id="why-us" className="py-16 md:py-24">
-          <div className="container px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold tracking-tight text-primary">Why Choose AutoVerse?</h2>
-              <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                Experience the difference with our commitment to excellence.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <BenefitCard icon={<ThumbsUp className="w-8 h-8"/>} title="Quality Assurance" description="Every vehicle undergoes a rigorous inspection to ensure it meets our high standards." />
-              <BenefitCard icon={<Handshake className="w-8 h-8"/>} title="Transparent Pricing" description="No hidden fees. We believe in honest, upfront pricing for a hassle-free experience." />
-              <BenefitCard icon={<Wrench className="w-8 h-8"/>} title="Expert Service" description="Our team of certified technicians is here to provide top-tier maintenance and support." />
-              <BenefitCard icon={<ShieldCheck className="w-8 h-8"/>} title="Customer-Centric" description="Your satisfaction is our priority. We're dedicated to providing personalized service." />
-            </div>
-          </div>
-        </AnimatedSection>
-
-
         {/* Testimonials Section */}
-        <AnimatedSection as="section" id="testimonials" className="py-16 md:py-24 bg-card">
+        <AnimatedSection as="section" id="testimonials" className="py-16 md:py-24">
             <div className="container px-4">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold tracking-tight text-primary">What Our Customers Say</h2>
