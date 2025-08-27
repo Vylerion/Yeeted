@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ArrowLeft, Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { ReactNode } from 'react';
+import { AnimatedSection } from '@/components/animated-section';
 
 const options = [
   {
@@ -79,8 +80,8 @@ export default function ExperiencePage() {
       <main className="flex-1 py-12 md:py-20">
         <div className="container px-4">
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-primary">Our Services</h1>
-            <p className="mt-4 text-lg max-w-3xl mx-auto text-muted-foreground">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-primary animate-fade-in-down">Our Services</h1>
+            <p className="mt-4 text-lg max-w-3xl mx-auto text-muted-foreground animate-fade-in-up">
               Your automotive journey starts here. Explore our comprehensive services designed to meet all your needs.
             </p>
           </div>
@@ -97,28 +98,28 @@ export default function ExperiencePage() {
 
 function ServiceSection({ href, icon, title, description, imageSrc, imageHint, reverse }: { href: string; icon: ReactNode; title: string; description: string; imageSrc: string; imageHint: string; reverse?: boolean }) {
   return (
-    <section className="grid md:grid-cols-2 gap-12 items-center">
-      <div className={`relative h-80 rounded-lg overflow-hidden shadow-xl ${reverse ? 'md:order-last' : ''}`}>
+    <AnimatedSection as="section" className="grid md:grid-cols-2 gap-12 items-center group">
+      <div className={`relative h-80 rounded-lg overflow-hidden shadow-xl transition-transform duration-500 group-hover:scale-105 ${reverse ? 'md:order-last' : ''}`}>
         <Image
           src={imageSrc}
           alt={title}
           data-ai-hint={imageHint}
           fill
-          className="object-cover"
+          className="object-cover transition-transform duration-500 group-hover:scale-110"
         />
       </div>
       <div className="flex flex-col items-start text-left">
-        <div className="text-primary mb-4 p-3 bg-primary/10 rounded-full">
+        <div className="text-primary mb-4 p-3 bg-primary/10 rounded-full transition-transform duration-500 group-hover:scale-110">
           {icon}
         </div>
         <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
         <p className="mt-4 text-lg text-muted-foreground">{description}</p>
-        <Button asChild className="mt-6">
+        <Button asChild className="mt-6 transition-transform duration-300 hover:scale-105">
           <Link href={href}>
             Learn More
           </Link>
         </Button>
       </div>
-    </section>
+    </AnimatedSection>
   );
 }
