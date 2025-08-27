@@ -30,7 +30,7 @@ export default function Home() {
           <div className="relative z-20 container px-4">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight animate-fade-in-down">Welcome to AutoVerse</h1>
             <p className="mt-4 text-lg md:text-2xl max-w-3xl mx-auto animate-fade-in-up">A New Era of Automotive Experience</p>
-            <Link href="/experience" className="mt-8 inline-block">
+            <Link href="/auth" className="mt-8 inline-block">
               <Button size="lg" className="text-lg px-8 py-6 transition-transform duration-300 hover:scale-105">Join the Experience</Button>
             </Link>
           </div>

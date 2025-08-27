@@ -29,7 +29,7 @@ export function Header() {
           </nav>
           <div className="hidden md:block">
               <Button asChild>
-                  <Link href="/experience">Join the Experience</Link>
+                  <Link href="/auth">Join the Experience</Link>
               </Button>
           </div>
           <ThemeToggle />
@@ -47,7 +47,7 @@ export function Header() {
                 <DropdownMenuItem asChild><Link href="/#featured">Featured</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link href="/#testimonials">Testimonials</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link href="/#contact">Contact</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="/experience">Join the Experience</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/auth">Join the Experience</Link></DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
