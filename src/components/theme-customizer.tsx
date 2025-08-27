@@ -40,10 +40,12 @@ const parseHsl = (hsl: string): [number, number, number] => {
 const generateThemeColors = (primary: string) => {
     const [pH, pS, pL] = parseHsl(primary);
     
-    // Use the primary hue for the background for a cohesive look
-    const bH = pH; 
-    const bS = pS > 20 ? 100 : 40; 
+    const bH = pH;
+    const bS = pS > 20 ? 100 : 40;
     const bL = 97;
+
+    const baseSaturation = pS > 10 ? 10 : pS;
+    const borderSaturation = pS > 10 ? 12 : pS + 2;
 
     // Light theme
     const lightTheme = {
@@ -61,29 +63,29 @@ const generateThemeColors = (primary: string) => {
         '--muted-foreground': `0 0% 45.1%`,
         '--accent': `${bH} ${Math.max(0, bS - 10)}% ${Math.max(0, bL - 2)}%`,
         '--accent-foreground': `0 0% 9%`,
-        '--border': `${bH} ${Math.max(0, bS - 5)}% ${Math.max(0, bL - 7)}%`,
-        '--input': `${bH} ${Math.max(0, bS - 5)}% ${Math.max(0, bL - 7)}%`,
+        '--border': `${bH} ${baseSaturation}% ${Math.max(0, bL - 7)}%`,
+        '--input': `${bH} ${baseSaturation}% ${Math.max(0, bL - 7)}%`,
         '--ring': `${pH} ${pS}% ${pL}%`,
     };
 
     // Dark theme
     const darkTheme = {
-        '--background': `${bH} ${pS > 10 ? 10 : pS}% 4.9%`,
+        '--background': `${bH} ${baseSaturation}% 4.9%`,
         '--foreground': `210 40% 98%`,
-        '--card': `${bH} ${pS > 10 ? 10 : pS}% 4.9%`,
+        '--card': `${bH} ${baseSaturation}% 4.9%`,
         '--card-foreground': `210 40% 98%`,
-        '--popover': `${bH} ${pS > 10 ? 10 : pS}% 4.9%`,
+        '--popover': `${bH} ${baseSaturation}% 4.9%`,
         '--popover-foreground': `210 40% 98%`,
         '--primary': `${pH} ${pS}% ${Math.max(20, pL - 10)}%`, // Darker primary
         '--primary-foreground': pL > 40 ? `0 0% 10%` : `0 0% 100%`,
-        '--secondary': `217.2 32.6% 17.5%`,
+        '--secondary': `${bH} ${baseSaturation}% 12.5%`,
         '--secondary-foreground': `210 40% 98%`,
-        '--muted': `217.2 32.6% 17.5%`,
+        '--muted': `${bH} ${baseSaturation}% 12.5%`,
         '--muted-foreground': `215 20.2% 65.1%`,
-        '--accent': `217.2 32.6% 17.5%`,
+        '--accent': `${bH} ${baseSaturation}% 12.5%`,
         '--accent-foreground': `210 40% 98%`,
-        '--border': `217.2 32.6% 17.5%`,
-        '--input': `217.2 32.6% 17.5%`,
+        '--border': `${bH} ${borderSaturation}% 17.5%`,
+        '--input': `${bH} ${borderSaturation}% 17.5%`,
         '--ring': `${pH} ${pS}% ${Math.max(20, pL - 10)}%`,
     };
 
