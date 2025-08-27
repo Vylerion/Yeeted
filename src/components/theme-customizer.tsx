@@ -47,6 +47,9 @@ const generateThemeColors = (primary: string) => {
     const baseSaturation = pS > 10 ? 10 : pS;
     const borderSaturation = pS > 10 ? 12 : pS + 2;
 
+    const accentSaturation = pS > 10 ? Math.min(100, pS + 20) : 40;
+    const accentLightness = 94;
+
     // Light theme
     const lightTheme = {
         '--background': `${bH} ${bS}% ${bL}%`,
@@ -61,7 +64,7 @@ const generateThemeColors = (primary: string) => {
         '--secondary-foreground': `0 0% 9%`,
         '--muted': `${bH} ${Math.max(0, bS - 10)}% ${Math.max(0, bL - 2)}%`,
         '--muted-foreground': `0 0% 45.1%`,
-        '--accent': `${bH} ${Math.max(0, bS - 10)}% ${Math.max(0, bL - 2)}%`,
+        '--accent': `${bH} ${accentSaturation}% ${accentLightness}%`,
         '--accent-foreground': `0 0% 9%`,
         '--border': `${bH} ${baseSaturation}% ${Math.max(0, bL - 7)}%`,
         '--input': `${bH} ${baseSaturation}% ${Math.max(0, bL - 7)}%`,
