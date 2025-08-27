@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, KeyRound, Smartphone, ShieldAlert, MapPin, PersonStanding } from 'lucide-react';
+import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, KeyRound, Smartphone, ShieldAlert, MapPin, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -7,6 +7,7 @@ import { AnimatedSection } from '@/components/animated-section';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { Separator } from '@/components/ui/separator';
 
 export default function SecurityPage() {
   return (
@@ -108,12 +109,22 @@ export default function SecurityPage() {
                <AnimatedSection>
                  <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><PersonStanding className="w-5 h-5"/>Parental Guidance</CardTitle>
+                    <CardTitle className="flex items-center gap-2"><Users className="w-5 h-5"/>Family Accounts</CardTitle>
                     <CardDescription>Manage content and feature restrictions for family members.</CardDescription>
                   </CardHeader>
-                  <CardContent className="flex items-center justify-between">
-                    <Label htmlFor="parental-switch">Enable Parental Guidance</Label>
-                    <Switch id="parental-switch" />
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="parental-switch" className="flex flex-col gap-1">
+                          <span>Enable Parental Guidance</span>
+                          <span className="font-normal text-muted-foreground text-sm">Restrict features for linked accounts.</span>
+                      </Label>
+                      <Switch id="parental-switch" />
+                    </div>
+                    <Separator />
+                    <Button variant="outline" className="w-full">
+                      <User className="w-4 h-4 mr-2" />
+                      Add Family Member
+                    </Button>
                   </CardContent>
                 </Card>
               </AnimatedSection>
