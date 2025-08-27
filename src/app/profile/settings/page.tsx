@@ -45,9 +45,9 @@ export default function SettingsPage() {
                       <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Michael B." />
                       <AvatarFallback>MB</AvatarFallback>
                     </Avatar>
-                    <div>
+                    <div className="min-w-0">
                       <CardTitle>Michael B.</CardTitle>
-                      <CardDescription>michael.b@example.com</CardDescription>
+                      <CardDescription className="truncate">michael.b@example.com</CardDescription>
                     </div>
                   </CardHeader>
                 </Card>
