@@ -5,11 +5,13 @@ import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft, Star, ThumbsUp, Wrench, Handshake } from 'lucide-react';
+import { Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft, Star, ThumbsUp, Wrench, Handshake, Gavel, ShoppingCart, CheckCircle } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { AnimatedImage } from '@/components/animated-image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { AnimatedSection } from '@/components/animated-section';
+import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 export default function Home() {
   return (
@@ -92,13 +94,13 @@ export default function Home() {
           </div>
         </AnimatedSection>
 
-        {/* Featured Vehicles Section */}
+        {/* Top Picks Section */}
         <AnimatedSection as="section" id="featured" className="py-16 md:py-24 bg-card">
             <div className="container px-4">
                 <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">Featured Vehicles</h2>
+                    <h2 className="text-3xl font-bold tracking-tight text-primary">Top Picks of the Month</h2>
                     <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        Handpicked for quality, performance, and style.
+                        Handpicked for quality, performance, and style. See what's trending.
                     </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -107,18 +109,23 @@ export default function Home() {
                         imageHint="electric sedan"
                         name="2023 Tesla Model S Plaid"
                         price="$89,990"
+                        status="For Sale"
+                        saleType="Buy Now"
                     />
                     <FeaturedVehicleCard
                         imageSrc="https://picsum.photos/600/400"
                         imageHint="sports car"
                         name="2024 Porsche 911 GT3"
                         price="$182,900"
+                        status="For Sale"
+                        saleType="Bidding"
                     />
                     <FeaturedVehicleCard
                         imageSrc="https://picsum.photos/600/400"
                         imageHint="electric suv"
                         name="2023 Ford Mustang Mach-E"
                         price="$45,995"
+                        status="Sold"
                     />
                 </div>
                  <div className="text-center mt-12">
@@ -213,27 +220,55 @@ function ServiceCard({ icon, title, description }: { icon: ReactNode; title: str
   );
 }
 
-function FeaturedVehicleCard({ imageSrc, imageHint, name, price }: { imageSrc: string; imageHint: string; name: string; price: string }) {
-    return (
-        <Card className="overflow-hidden group">
-            <div className="relative aspect-video overflow-hidden">
-                <AnimatedImage
-                    src={imageSrc}
-                    alt={name}
-                    data-ai-hint={imageHint}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-            </div>
-            <CardHeader>
-                <CardTitle>{name}</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-2xl font-bold text-primary">{price}</p>
-                <Button className="w-full mt-4">View Details</Button>
-            </CardContent>
-        </Card>
-    );
+type FeaturedVehicleCardProps = {
+  imageSrc: string;
+  imageHint: string;
+  name: string;
+  price: string;
+  status: 'For Sale' | 'Sold';
+  saleType?: 'Bidding' | 'Buy Now';
+};
+
+function FeaturedVehicleCard({ imageSrc, imageHint, name, price, status, saleType }: FeaturedVehicleCardProps) {
+  const isSold = status === 'Sold';
+  const isBidding = saleType === 'Bidding';
+  
+  const statusConfig = {
+    'Sold': { text: 'Sold', icon: <CheckCircle />, className: 'bg-green-100 text-green-800' },
+    'Bidding': { text: 'Bidding', icon: <Gavel />, className: 'bg-orange-100 text-orange-800' },
+    'Buy Now': { text: 'Buy Now', icon: <ShoppingCart />, className: 'bg-blue-100 text-blue-800' },
+  };
+
+  const currentStatus = isSold ? 'Sold' : saleType!;
+  const { text, icon, className } = statusConfig[currentStatus];
+
+  return (
+    <Card className="overflow-hidden group flex flex-col">
+      <div className="relative aspect-video overflow-hidden">
+        <AnimatedImage
+          src={imageSrc}
+          alt={name}
+          data-ai-hint={imageHint}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <Badge className={cn("absolute top-2 right-2 flex items-center gap-1", className)}>
+            {icon} {text}
+        </Badge>
+      </div>
+      <CardHeader>
+        <CardTitle>{name}</CardTitle>
+      </CardHeader>
+      <CardContent className="flex-1 flex flex-col justify-between">
+        <div>
+          <p className="text-2xl font-bold text-primary">{price}</p>
+        </div>
+        <Button className="w-full mt-4" disabled={isSold}>
+          {isSold ? 'View Details' : isBidding ? 'Place Bid' : 'Buy Now'}
+        </Button>
+      </CardContent>
+    </Card>
+  );
 }
 
 function BenefitCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
