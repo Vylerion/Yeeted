@@ -11,7 +11,7 @@ const options = [
     icon: <Car className="w-10 h-10" />,
     title: 'Buy a Car',
     description: 'Browse our extensive inventory to find your next vehicle. From luxury sedans to rugged trucks, we have something for every taste and budget. Our user-friendly search filters make it easy to find exactly what you\'re looking for.',
-    imageSrc: 'https://picsum.photos/600/400',
+    imageSrc: '/images/car-dealership.jpg',
     imageHint: 'car dealership',
   },
   {
@@ -19,7 +19,7 @@ const options = [
     icon: <Tag className="w-10 h-10" />,
     title: 'Sell Your Car',
     description: 'Get a fair, transparent, and instant offer for your car. Our hassle-free process ensures you get the best value for your vehicle without the stress of private sales. We handle all the paperwork for a seamless experience.',
-    imageSrc: 'https://picsum.photos/600/400',
+    imageSrc: '/images/car-keys.jpg',
     imageHint: 'car keys sale',
   },
   {
@@ -27,7 +27,7 @@ const options = [
     icon: <ArrowRightLeft className="w-10 h-10" />,
     title: 'Swap Your Car',
     description: 'Easily trade in your current vehicle for a new ride. We offer competitive trade-in values to make upgrading to your next car more affordable than ever. Explore our inventory and see how much you can save.',
-    imageSrc: 'https://picsum.photos/600/400',
+    imageSrc: '/images/car-trade.jpg',
     imageHint: 'car trade',
   },
   {
@@ -35,7 +35,7 @@ const options = [
     icon: <Banknote className="w-10 h-10" />,
     title: 'Finance',
     description: 'Discover competitive financing solutions tailored for you. Our team of experts works with multiple lenders to secure the best rates and terms, regardless of your credit history. Get pre-approved in minutes.',
-    imageSrc: 'https://picsum.photos/600/400',
+    imageSrc: '/images/car-finance.jpg',
     imageHint: 'car finance',
   },
   {
@@ -43,7 +43,7 @@ const options = [
     icon: <ShieldCheck className="w-10 h-10" />,
     title: 'Insure',
     description: 'Protect your vehicle with our reliable insurance options. We partner with top insurance providers to offer comprehensive coverage that gives you peace of mind on the road. Get a quote and compare plans easily.',
-    imageSrc: 'https://picsum.photos/600/400',
+    imageSrc: '/images/car-insurance.jpg',
     imageHint: 'car insurance',
   },
   {
@@ -51,7 +51,7 @@ const options = [
     icon: <KeyRound className="w-10 h-10" />,
     title: 'Rent / Lease',
     description: 'Flexible rental and leasing plans to fit your lifestyle. Whether you need a car for a weekend getaway or a long-term lease, we have a variety of options to suit your needs and budget. Drive a new car without the commitment.',
-    imageSrc: 'https://picsum.photos/600/400',
+    imageSrc: '/images/car-rental.jpg',
     imageHint: 'car rental',
   },
 ];

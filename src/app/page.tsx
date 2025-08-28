@@ -22,7 +22,7 @@ export default function Home() {
         <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
           <div className="absolute inset-0 bg-black/50 z-10" />
           <Image
-            src="https://picsum.photos/1920/1080"
+            src="/images/hero-car.jpg"
             alt="Luxury car driving on a scenic road"
             data-ai-hint="luxury car"
             fill
@@ -53,7 +53,7 @@ export default function Home() {
               </div>
               <div className="relative h-80 rounded-lg overflow-hidden shadow-xl">
                 <AnimatedImage
-                  src="https://picsum.photos/600/400"
+                  src="/images/dealership.jpg"
                   alt="Modern car dealership interior"
                   data-ai-hint="dealership interior"
                   fill
@@ -123,7 +123,7 @@ export default function Home() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <FeaturedVehicleCard
-                        imageSrc="https://picsum.photos/600/400"
+                        imageSrc="/images/tesla-model-s.jpg"
                         imageHint="electric sedan"
                         name="2023 Tesla Model S Plaid"
                         price="$89,990"
@@ -131,7 +131,7 @@ export default function Home() {
                         saleType="Buy Now"
                     />
                     <FeaturedVehicleCard
-                        imageSrc="https://picsum.photos/600/400"
+                        imageSrc="/images/porsche-911.jpg"
                         imageHint="sports car"
                         name="2024 Porsche 911 GT3"
                         price="$182,900"
@@ -139,7 +139,7 @@ export default function Home() {
                         saleType="Bidding"
                     />
                     <FeaturedVehicleCard
-                        imageSrc="https://picsum.photos/600/400"
+                        imageSrc="/images/mustang-mach-e.jpg"
                         imageHint="electric suv"
                         name="2023 Ford Mustang Mach-E"
                         price="$45,995"
@@ -167,32 +167,32 @@ export default function Home() {
                     <TestimonialCard
                         quote="The entire process was incredibly smooth and transparent. I found the perfect car at a great price. Highly recommend AutoVerse!"
                         author="Sarah J."
-                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026024d"
+                        avatar="/images/avatar-1.jpg"
                     />
                     <TestimonialCard
                         quote="I've never had a better car buying experience. The staff was friendly, knowledgeable, and not pushy at all. A+"
                         author="Michael B."
-                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026704d"
+                        avatar="/images/avatar-2.jpg"
                     />
                     <TestimonialCard
                         quote="Selling my car through AutoVerse was a breeze. They gave me a fair offer instantly, and the paperwork was handled professionally."
                         author="Emily K."
-                        avatar="https://i.pravatar.cc/150?u=a04258114e29026702d"
+                        avatar="/images/avatar-3.jpg"
                     />
                     <TestimonialCard
                         quote="The financing options were flexible and easy to understand. I got a great rate, and the team was super helpful throughout the process."
                         author="David L."
-                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026705d"
+                        avatar="/images/avatar-4.jpg"
                     />
                     <TestimonialCard
                         quote="I was hesitant to buy a car online, but AutoVerse exceeded all my expectations. The virtual tour was fantastic, and the car was even better in person."
                         author="Jessica P."
-                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026706d"
+                        avatar="/images/avatar-5.jpg"
                     />
                     <TestimonialCard
                         quote="Top-notch service from start to finish. They handled my trade-in seamlessly and gave me a great deal on my new SUV. I'll be back for my next purchase!"
                         author="Chris T."
-                        avatar="https://i.pravatar.cc/150?u=a042581f4e29026707d"
+                        avatar="/images/avatar-6.jpg"
                     />
                 </div>
             </div>

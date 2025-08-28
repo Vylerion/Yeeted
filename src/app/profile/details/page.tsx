@@ -40,7 +40,7 @@ export default function ProfileDetailsPage() {
                 <Card>
                   <CardHeader className="flex flex-row items-center gap-4">
                     <Avatar className="h-16 w-16">
-                      <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Michael B." />
+                      <AvatarImage src="/images/avatar-2.jpg" alt="Michael B." />
                       <AvatarFallback>MB</AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
@@ -84,7 +84,7 @@ export default function ProfileDetailsPage() {
                     </div>
                      <div className="space-y-2">
                       <Label htmlFor="avatar">Avatar URL</Label>
-                      <Input id="avatar" defaultValue="https://i.pravatar.cc/150?u=a042581f4e29026704d" />
+                      <Input id="avatar" defaultValue="/images/avatar-2.jpg" />
                     </div>
                     <Button>Save Changes</Button>
                   </CardContent>

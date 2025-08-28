@@ -39,7 +39,7 @@ export default function ProfilePage() {
                 <Card>
                   <CardHeader className="flex flex-row items-center gap-4">
                     <Avatar className="h-16 w-16">
-                      <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Michael B." />
+                      <AvatarImage src="/images/avatar-2.jpg" alt="Michael B." />
                       <AvatarFallback>MB</AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
@@ -95,7 +95,7 @@ export default function ProfilePage() {
                       <h3 className="font-semibold text-lg">Recently Purchased</h3>
                       <div className="flex items-center justify-between p-4 border rounded-lg">
                           <div className="flex items-center gap-4">
-                              <Image src="https://picsum.photos/200/100" alt="Porsche 911" data-ai-hint="sports car" width={100} height={50} className="rounded-md object-cover" />
+                              <Image src="/images/porsche-911.jpg" alt="Porsche 911" data-ai-hint="sports car" width={100} height={50} className="rounded-md object-cover" />
                               <div>
                                   <h4 className="font-semibold">2024 Porsche 911 GT3</h4>
                                   <p className="text-sm text-muted-foreground">Purchased: July 2024</p>
@@ -106,7 +106,7 @@ export default function ProfilePage() {
                       <h3 className="font-semibold text-lg mt-6">Recently Sold</h3>
                        <div className="flex items-center justify-between p-4 border rounded-lg">
                           <div className="flex items-center gap-4">
-                               <Image src="https://picsum.photos/200/100" alt="Jeep Wrangler" data-ai-hint="offroad suv" width={100} height={50} className="rounded-md object-cover" />
+                               <Image src="/images/jeep-wrangler.jpg" alt="Jeep Wrangler" data-ai-hint="offroad suv" width={100} height={50} className="rounded-md object-cover" />
                               <div>
                                   <h4 className="font-semibold">2021 Jeep Wrangler</h4>
                                   <p className="text-sm text-muted-foreground">Sold: June 2024</p>
@@ -130,7 +130,7 @@ export default function ProfilePage() {
                   <CardContent>
                        <div className="flex items-center justify-between p-4 border rounded-lg">
                           <div className="flex items-center gap-4">
-                               <Image src="https://picsum.photos/200/100" alt="Tesla Model S" data-ai-hint="electric sedan" width={100} height={50} className="rounded-md object-cover" />
+                               <Image src="/images/tesla-model-s.jpg" alt="Tesla Model S" data-ai-hint="electric sedan" width={100} height={50} className="rounded-md object-cover" />
                               <div>
                                   <h3 className="font-semibold">2023 Tesla Model S Plaid</h3>
                                   <p className="text-sm text-muted-foreground">Saved for later</p>
