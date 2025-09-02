@@ -6,6 +6,9 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  GoogleAuthProvider,
+  signInWithPopup,
+  OAuthProvider,
 } from "firebase/auth";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { auth } from "@/lib/firebase";
@@ -15,6 +18,8 @@ interface AuthContextType {
   loading: boolean;
   signUp: typeof createUserWithEmailAndPassword;
   signIn: typeof signInWithEmailAndPassword;
+  signInWithGoogle: () => Promise<any>;
+  signInWithApple: () => Promise<any>;
   logOut: typeof signOut;
 }
 
@@ -33,11 +38,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => unsubscribe();
   }, []);
 
+  const signInWithGoogle = () => {
+    const provider = new GoogleAuthProvider();
+    return signInWithPopup(auth, provider);
+  };
+  
+  const signInWithApple = () => {
+    const provider = new OAuthProvider('apple.com');
+    return signInWithPopup(auth, provider);
+  };
+
   const value = {
     user,
     loading,
     signUp: (email, password) => createUserWithEmailAndPassword(auth, email, password),
     signIn: (email, password) => signInWithEmailAndPassword(auth, email, password),
+    signInWithGoogle,
+    signInWithApple,
     logOut: () => signOut(auth),
   };
 

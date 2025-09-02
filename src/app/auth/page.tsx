@@ -48,7 +48,7 @@ function AutoTempestIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function AuthPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const { signUp, signIn } = useAuth();
+  const { signUp, signIn, signInWithGoogle, signInWithApple } = useAuth();
 
   const [nameUp, setNameUp] = useState('');
   const [emailUp, setEmailUp] = useState('');
@@ -92,6 +92,21 @@ export default function AuthPage() {
        toast({
         title: "Signed In!",
         description: "Welcome back to AutoVerse!",
+      });
+      router.push('/profile');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
+
+  const handleSocialSignIn = async (provider: 'google' | 'apple') => {
+    setError(null);
+    try {
+      const signInMethod = provider === 'google' ? signInWithGoogle : signInWithApple;
+      await signInMethod();
+      toast({
+        title: "Signed In!",
+        description: `Welcome to AutoVerse!`,
       });
       router.push('/profile');
     } catch (err: any) {
@@ -155,9 +170,9 @@ export default function AuthPage() {
                       </div>
                     </div>
                     <div className="grid grid-cols-3 gap-2">
-                      <Button variant="outline"><GoogleIcon className="mr-2 h-5 w-5"/> Google</Button>
-                      <Button variant="outline"><AppleIcon className="mr-2 h-5 w-5"/> Apple</Button>
-                      <Button variant="outline"><AutoTempestIcon className="mr-2 h-5 w-5"/> AutoTempest</Button>
+                      <Button variant="outline" type="button" onClick={() => handleSocialSignIn('google')}><GoogleIcon className="mr-2 h-5 w-5"/> Google</Button>
+                      <Button variant="outline" type="button" onClick={() => handleSocialSignIn('apple')}><AppleIcon className="mr-2 h-5 w-5"/> Apple</Button>
+                      <Button variant="outline" type="button"><AutoTempestIcon className="mr-2 h-5 w-5"/> AutoTempest</Button>
                     </div>
                   </div>
                 </CardFooter>
@@ -202,9 +217,9 @@ export default function AuthPage() {
                       </div>
                     </div>
                      <div className="grid grid-cols-3 gap-2">
-                      <Button variant="outline"><GoogleIcon className="mr-2 h-5 w-5"/> Google</Button>
-                      <Button variant="outline"><AppleIcon className="mr-2 h-5 w-5"/> Apple</Button>
-                      <Button variant="outline"><AutoTempestIcon className="mr-2 h-5 w-5"/> AutoTempest</Button>
+                      <Button variant="outline" type="button" onClick={() => handleSocialSignIn('google')}><GoogleIcon className="mr-2 h-5 w-5"/> Google</Button>
+                      <Button variant="outline" type="button" onClick={() => handleSocialSignIn('apple')}><AppleIcon className="mr-2 h-5 w-5"/> Apple</Button>
+                      <Button variant="outline" type="button"><AutoTempestIcon className="mr-2 h-5 w-5"/> AutoTempest</Button>
                     </div>
                   </div>
                 </CardFooter>
