@@ -8,6 +8,8 @@ import {
   signOut,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   OAuthProvider,
 } from "firebase/auth";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
@@ -16,7 +18,7 @@ import { auth } from "@/lib/firebase";
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  signUp: typeof createUserWithEmailAndPassword;
+  signUp: typeof createUserWithEma.tsxilAndPassword;
   signIn: typeof signInWithEmailAndPassword;
   signInWithGoogle: () => Promise<any>;
   signInWithApple: () => Promise<any>;
@@ -35,16 +37,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     });
 
+    getRedirectResult(auth).catch((error) => {
+      // Handle Errors here.
+      console.error(error);
+    });
+
+
     return () => unsubscribe();
   }, []);
 
   const signInWithGoogle = () => {
     const provider = new GoogleAuthProvider();
+    if (typeof window !== "undefined" && /Mobi|Android/i.test(window.navigator.userAgent)) {
+      return signInWithRedirect(auth, provider);
+    }
     return signInWithPopup(auth, provider);
   };
   
   const signInWithApple = () => {
     const provider = new OAuthProvider('apple.com');
+    if (typeof window !== "undefined" && /Mobi|Android/i.test(window.navigator.userAgent)) {
+      return signInWithRedirect(auth, provider);
+    }
     return signInWithPopup(auth, provider);
   };
 
