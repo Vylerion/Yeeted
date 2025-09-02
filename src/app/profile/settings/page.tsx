@@ -1,3 +1,5 @@
+"use client";
+
 import Link from 'next/link';
 import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Globe, Wallet, Megaphone, Trash2, Palette } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,16 +11,36 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { ThemeCustomizer } from '@/components/theme-customizer';
+import { useAuth } from '@/contexts/auth-context';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function SettingsPage() {
+    const { user, logOut, loading } = useAuth();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!loading && !user) {
+        router.push('/auth');
+        }
+    }, [user, loading, router]);
+
+    if (loading || !user) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <p>Loading...</p>
+            </div>
+        )
+    }
+
   return (
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center">
             <Button variant="ghost" size="icon" asChild>
-                <Link href="/experience">
+                <Link href="/profile">
                     <ArrowLeft className="h-4 w-4" />
-                    <span className="sr-only">Back to Experiences</span>
+                    <span className="sr-only">Back to Profile</span>
                 </Link>
             </Button>
             <div className="flex-1 text-center">
@@ -27,7 +49,7 @@ export default function SettingsPage() {
                     <span className="font-bold text-lg">AutoVerse</span>
                 </Link>
             </div>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" onClick={logOut}>
                 <LogOut className="h-4 w-4" />
                 <span className="sr-only">Logout</span>
             </Button>
@@ -43,12 +65,12 @@ export default function SettingsPage() {
                 <Card>
                   <CardHeader className="flex flex-row items-center gap-4">
                     <Avatar className="h-16 w-16">
-                      <AvatarImage src="/images/avatar-2.jpg" alt="Michael B." />
-                      <AvatarFallback>MB</AvatarFallback>
+                      <AvatarImage src={user.photoURL ?? undefined} alt={user.displayName ?? ''} />
+                      <AvatarFallback>{user.email?.[0].toUpperCase()}</AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
-                      <CardTitle>Michael B.</CardTitle>
-                      <CardDescription className="truncate">michael.b@example.com</CardDescription>
+                      <CardTitle>{user.displayName ?? 'Welcome'}</CardTitle>
+                      <CardDescription className="truncate">{user.email}</CardDescription>
                     </div>
                   </CardHeader>
                 </Card>
@@ -57,7 +79,8 @@ export default function SettingsPage() {
                 <Card>
                   <CardContent className="p-4">
                     <nav className="flex flex-col gap-2">
-                      <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/details"><User className="w-4 h-4" /> Profile</Link></Button>
+                      <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile"><User className="w-4 h-4" /> Profile</Link></Button>
+                      <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/details"><User className="w-4 h-4" /> Details</Link></Button>
                       <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/notifications"><Bell className="w-4 h-4" /> Notifications</Link></Button>
                       <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/billing"><CreditCard className="w-4 h-4" /> Billing</Link></Button>
                       <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/security"><Shield className="w-4 h-4" /> Security</Link></Button>

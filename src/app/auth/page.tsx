@@ -1,10 +1,19 @@
+"use client";
+
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Car } from 'lucide-react';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AlertCircle } from 'lucide-react';
+
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -37,6 +46,47 @@ function AutoTempestIcon(props: React.SVGProps<SVGSVGElement>) {
 
 
 export default function AuthPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const { signUp, signIn } = useAuth();
+
+  const [nameUp, setNameUp] = useState('');
+  const [emailUp, setEmailUp] = useState('');
+  const [passwordUp, setPasswordUp] = useState('');
+  const [emailIn, setEmailIn] = useState('');
+  const [passwordIn, setPasswordIn] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSignUp = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    try {
+      await signUp(emailUp, passwordUp);
+      toast({
+        title: "Account Created!",
+        description: "You've successfully signed up. Welcome to AutoVerse!",
+      });
+      router.push('/profile');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
+  
+  const handleSignIn = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    try {
+      await signIn(emailIn, passwordIn);
+       toast({
+        title: "Signed In!",
+        description: "Welcome back to AutoVerse!",
+      });
+      router.push('/profile');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
+
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-background p-4">
       <div className="w-full max-w-md mx-auto">
@@ -53,78 +103,100 @@ export default function AuthPage() {
           </TabsList>
           <TabsContent value="sign-up">
             <Card>
-              <CardHeader>
-                <CardTitle>Create an Account</CardTitle>
-                <CardDescription>
-                  Join the AutoVerse experience. Enter your details below to get started.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name-up">Full Name</Label>
-                  <Input id="name-up" type="text" placeholder="John Doe" required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email-up">Email</Label>
-                  <Input id="email-up" type="email" placeholder="m@example.com" required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="password-up">Password</Label>
-                  <Input id="password-up" type="password" required />
-                </div>
-                <Button asChild type="submit" className="w-full">
-                  <Link href="/profile">Create Account</Link>
-                </Button>
-                <div className="relative my-4">
-                  <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t" />
+              <form onSubmit={handleSignUp}>
+                <CardHeader>
+                  <CardTitle>Create an Account</CardTitle>
+                  <CardDescription>
+                    Join the AutoVerse experience. Enter your details below to get started.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {error && (
+                      <Alert variant="destructive">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertTitle>Error</AlertTitle>
+                        <AlertDescription>{error}</AlertDescription>
+                      </Alert>
+                  )}
+                  <div className="space-y-2">
+                    <Label htmlFor="name-up">Full Name</Label>
+                    <Input id="name-up" type="text" placeholder="John Doe" required value={nameUp} onChange={(e) => setNameUp(e.target.value)} />
                   </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                  <div className="space-y-2">
+                    <Label htmlFor="email-up">Email</Label>
+                    <Input id="email-up" type="email" placeholder="m@example.com" required value={emailUp} onChange={(e) => setEmailUp(e.target.value)} />
                   </div>
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <Button variant="outline"><GoogleIcon className="mr-2 h-5 w-5"/> Google</Button>
-                  <Button variant="outline"><AppleIcon className="mr-2 h-5 w-5"/> Apple</Button>
-                  <Button variant="outline"><AutoTempestIcon className="mr-2 h-5 w-5"/> AutoTempest</Button>
-                </div>
-              </CardContent>
+                  <div className="space-y-2">
+                    <Label htmlFor="password-up">Password</Label>
+                    <Input id="password-up" type="password" required value={passwordUp} onChange={(e) => setPasswordUp(e.target.value)} />
+                  </div>
+                   <Button type="submit" className="w-full">Create Account</Button>
+                </CardContent>
+                <CardFooter>
+                  <div className="w-full">
+                     <div className="relative my-4">
+                      <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t" />
+                      </div>
+                      <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      <Button variant="outline"><GoogleIcon className="mr-2 h-5 w-5"/> Google</Button>
+                      <Button variant="outline"><AppleIcon className="mr-2 h-5 w-5"/> Apple</Button>
+                      <Button variant="outline"><AutoTempestIcon className="mr-2 h-5 w-5"/> AutoTempest</Button>
+                    </div>
+                  </div>
+                </CardFooter>
+              </form>
             </Card>
           </TabsContent>
           <TabsContent value="sign-in">
             <Card>
-              <CardHeader>
-                <CardTitle>Welcome Back</CardTitle>
-                <CardDescription>
-                  Sign in to your account to continue your journey with AutoVerse.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="email-in">Email</Label>
-                  <Input id="email-in" type="email" placeholder="m@example.com" required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="password-in">Password</Label>
-                  <Input id="password-in" type="password" required />
-                </div>
-                <Button asChild type="submit" className="w-full">
-                  <Link href="/profile">Sign In</Link>
-                </Button>
-                <div className="relative my-4">
-                  <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t" />
+              <form onSubmit={handleSignIn}>
+                <CardHeader>
+                  <CardTitle>Welcome Back</CardTitle>
+                  <CardDescription>
+                    Sign in to your account to continue your journey with AutoVerse.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {error && (
+                      <Alert variant="destructive">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertTitle>Error</AlertTitle>
+                        <AlertDescription>{error}</AlertDescription>
+                      </Alert>
+                  )}
+                  <div className="space-y-2">
+                    <Label htmlFor="email-in">Email</Label>
+                    <Input id="email-in" type="email" placeholder="m@example.com" required value={emailIn} onChange={(e) => setEmailIn(e.target.value)} />
                   </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-2 text-muted-foreground">Or sign in with</span>
+                  <div className="space-y-2">
+                    <Label htmlFor="password-in">Password</Label>
+                    <Input id="password-in" type="password" required value={passwordIn} onChange={(e) => setPasswordIn(e.target.value)} />
                   </div>
-                </div>
-                 <div className="grid grid-cols-3 gap-2">
-                  <Button variant="outline"><GoogleIcon className="mr-2 h-5 w-5"/> Google</Button>
-                  <Button variant="outline"><AppleIcon className="mr-2 h-5 w-5"/> Apple</Button>
-                  <Button variant="outline"><AutoTempestIcon className="mr-2 h-5 w-5"/> AutoTempest</Button>
-                </div>
-              </CardContent>
+                  <Button type="submit" className="w-full">Sign In</Button>
+                </CardContent>
+                 <CardFooter>
+                  <div className="w-full">
+                    <div className="relative my-4">
+                      <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t" />
+                      </div>
+                      <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-card px-2 text-muted-foreground">Or sign in with</span>
+                      </div>
+                    </div>
+                     <div className="grid grid-cols-3 gap-2">
+                      <Button variant="outline"><GoogleIcon className="mr-2 h-5 w-5"/> Google</Button>
+                      <Button variant="outline"><AppleIcon className="mr-2 h-5 w-5"/> Apple</Button>
+                      <Button variant="outline"><AutoTempestIcon className="mr-2 h-5 w-5"/> AutoTempest</Button>
+                    </div>
+                  </div>
+                </CardFooter>
+              </form>
             </Card>
           </TabsContent>
         </Tabs>
