@@ -53,6 +53,7 @@ const generateThemeColors = (primary: string) => {
     // Light theme
     const lightTheme = {
         '--background': `${bH} ${bS}% ${bL}%`,
+        '--background-end': `${bH} ${bS}% ${bL - 5}%`,
         '--foreground': `0 0% 3.9%`,
         '--card': `0 0% 100%`,
         '--card-foreground': `0 0% 3.9%`,
@@ -74,6 +75,7 @@ const generateThemeColors = (primary: string) => {
     // Dark theme
     const darkTheme = {
         '--background': `${bH} ${baseSaturation}% 4.9%`,
+        '--background-end': `${bH} ${baseSaturation}% ${4.9 - 2}%`,
         '--foreground': `210 40% 98%`,
         '--card': `${bH} ${baseSaturation}% 4.9%`,
         '--card-foreground': `210 40% 98%`,
