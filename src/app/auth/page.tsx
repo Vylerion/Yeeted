@@ -57,9 +57,17 @@ export default function AuthPage() {
   const [passwordIn, setPasswordIn] = useState('');
   const [error, setError] = useState<string | null>(null);
 
+  const isValidEmail = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
+
   const handleSignUp = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!isValidEmail(emailUp)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
     try {
       await signUp(emailUp, passwordUp);
       toast({
@@ -75,6 +83,10 @@ export default function AuthPage() {
   const handleSignIn = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+     if (!isValidEmail(emailIn)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
     try {
       await signIn(emailIn, passwordIn);
        toast({
