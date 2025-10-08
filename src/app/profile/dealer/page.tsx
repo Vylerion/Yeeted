@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -13,6 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { AnimatedSection } from '@/components/animated-section';
+import { Separator } from '@/components/ui/separator';
 
 const dealerFormSchema = z.object({
   businessName: z.string().min(2, "Business name is required."),
