@@ -1,3 +1,6 @@
+
+"use client";
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Header } from '@/components/header';
@@ -12,209 +15,242 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { AnimatedSection } from '@/components/animated-section';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
+import { BidDialog } from '@/components/bid-dialog';
+import type { Vehicle } from '@/lib/types';
+
+const featuredVehicles: Vehicle[] = [
+  {
+      id: 'tesla-model-s-2023',
+      imageSrc: '/images/tesla-model-s.jpg',
+      imageHint: 'electric sedan',
+      name: '2023 Tesla Model S Plaid',
+      price: '$89,990',
+      status: 'For Sale',
+      saleType: 'Buy Now',
+  },
+  {
+      id: 'porsche-911-gt3-2024',
+      imageSrc: '/images/porsche-911.jpg',
+      imageHint: 'sports car',
+      name: '2024 Porsche 911 GT3',
+      price: '$182,900',
+      status: 'For Sale',
+      saleType: 'Bidding',
+      biddingInfo: {
+          activeBids: 12,
+          hasReserve: true,
+          reservePrice: '$180,000',
+          currentUser: 'Alex R.',
+      }
+  },
+  {
+      id: 'mustang-mach-e-2023',
+      imageSrc: '/images/mustang-mach-e.jpg',
+      imageHint: 'electric suv',
+      name: '2023 Ford Mustang Mach-E',
+      price: '$45,995',
+      status: 'Sold',
+  },
+];
 
 export default function Home() {
+  const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
+
+  const handlePlaceBidClick = (vehicle: Vehicle) => {
+    if (vehicle.saleType === 'Bidding') {
+      setSelectedVehicle(vehicle);
+    }
+  };
+
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
-          <div className="absolute inset-0 bg-black/50 z-10" />
-          <Image
-            src="/images/hero-car.jpg"
-            alt="Luxury car driving on a scenic road"
-            data-ai-hint="luxury car"
-            fill
-            className="object-cover animate-zoom-in"
-            priority
-          />
-          <div className="relative z-20 container px-4">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight animate-fade-in-down">Welcome to AutoVerse</h1>
-            <p className="mt-4 text-lg md:text-2xl max-w-3xl mx-auto animate-fade-in-up">A New Era of Automotive Experience</p>
-            <Link href="/auth" className="mt-8 inline-block">
-              <Button size="lg" className="text-lg px-8 py-6 transition-transform duration-300 hover:scale-105">Join the Experience</Button>
-            </Link>
-          </div>
-        </section>
+    <>
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-1">
+          {/* Hero Section */}
+          <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
+            <div className="absolute inset-0 bg-black/50 z-10" />
+            <Image
+              src="/images/hero-car.jpg"
+              alt="Luxury car driving on a scenic road"
+              data-ai-hint="luxury car"
+              fill
+              className="object-cover animate-zoom-in"
+              priority
+            />
+            <div className="relative z-20 container px-4">
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tight animate-fade-in-down">Welcome to AutoVerse</h1>
+              <p className="mt-4 text-lg md:text-2xl max-w-3xl mx-auto animate-fade-in-up">A New Era of Automotive Experience</p>
+              <Link href="/auth" className="mt-8 inline-block">
+                <Button size="lg" className="text-lg px-8 py-6 transition-transform duration-300 hover:scale-105">Join the Experience</Button>
+              </Link>
+            </div>
+          </section>
 
-        {/* About Us Section */}
-        <AnimatedSection as="section" id="about" className="py-16 md:py-24">
-          <div className="container px-4">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="text-3xl font-bold tracking-tight text-primary">About AutoVerse</h2>
-                <p className="mt-4 text-lg text-muted-foreground">
-                  AutoVerse is not just a dealership; it's a revolution in car ownership. We're dedicated to providing a seamless, transparent, and personalized experience for every customer. From buying your dream car to ensuring it's protected, we're with you at every step of the journey.
-                </p>
-                <p className="mt-4 text-lg text-muted-foreground">
-                  Our state-of-the-art platform combines cutting-edge technology with a passion for automobiles, making it easier than ever to navigate the world of cars.
+          {/* About Us Section */}
+          <AnimatedSection as="section" id="about" className="py-16 md:py-24">
+            <div className="container px-4">
+              <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                  <h2 className="text-3xl font-bold tracking-tight text-primary">About AutoVerse</h2>
+                  <p className="mt-4 text-lg text-muted-foreground">
+                    AutoVerse is not just a dealership; it's a revolution in car ownership. We're dedicated to providing a seamless, transparent, and personalized experience for every customer. From buying your dream car to ensuring it's protected, we're with you at every step of the journey.
+                  </p>
+                  <p className="mt-4 text-lg text-muted-foreground">
+                    Our state-of-the-art platform combines cutting-edge technology with a passion for automobiles, making it easier than ever to navigate the world of cars.
+                  </p>
+                </div>
+                <div className="relative h-80 rounded-lg overflow-hidden shadow-xl">
+                  <AnimatedImage
+                    src="/images/dealership.jpg"
+                    alt="Modern car dealership interior"
+                    data-ai-hint="dealership interior"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </AnimatedSection>
+
+          {/* Our Mission Section */}
+          <AnimatedSection as="section" id="mission" className="py-16 md:py-24 bg-card">
+            <div className="container px-4 text-center">
+              <h2 className="text-3xl font-bold tracking-tight text-primary">Our Mission</h2>
+              <p className="mt-4 text-lg max-w-3xl mx-auto text-muted-foreground">
+                Our mission is to empower you with choice, convenience, and confidence. We believe that buying or managing a car should be an exciting and enjoyable process, not a stressful one. We are committed to integrity, innovation, and exceptional customer service.
+              </p>
+            </div>
+          </AnimatedSection>
+          
+          {/* Why Choose Us Section */}
+          <AnimatedSection as="section" id="why-us" className="py-16 md:py-24">
+            <div className="container px-4">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-bold tracking-tight text-primary">Why Choose AutoVerse?</h2>
+                <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                  Experience the difference with our commitment to excellence.
                 </p>
               </div>
-              <div className="relative h-80 rounded-lg overflow-hidden shadow-xl">
-                <AnimatedImage
-                  src="/images/dealership.jpg"
-                  alt="Modern car dealership interior"
-                  data-ai-hint="dealership interior"
-                  fill
-                  className="object-cover"
-                />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <BenefitCard icon={<ThumbsUp className="w-8 h-8"/>} title="Quality Assurance" description="Every vehicle undergoes a rigorous inspection to ensure it meets our high standards." />
+                <BenefitCard icon={<Handshake className="w-8 h-8"/>} title="Transparent Pricing" description="No hidden fees. We believe in honest, upfront pricing for a hassle-free experience." />
+                <BenefitCard icon={<Wrench className="w-8 h-8"/>} title="Expert Service" description="Our team of certified technicians is here to provide top-tier maintenance and support." />
+                <BenefitCard icon={<ShieldCheck className="w-8 h-8"/>} title="Customer-Centric" description="Your satisfaction is our priority. We're dedicated to providing personalized service." />
               </div>
             </div>
-          </div>
-        </AnimatedSection>
-
-        {/* Our Mission Section */}
-        <AnimatedSection as="section" id="mission" className="py-16 md:py-24 bg-card">
-          <div className="container px-4 text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-primary">Our Mission</h2>
-            <p className="mt-4 text-lg max-w-3xl mx-auto text-muted-foreground">
-              Our mission is to empower you with choice, convenience, and confidence. We believe that buying or managing a car should be an exciting and enjoyable process, not a stressful one. We are committed to integrity, innovation, and exceptional customer service.
-            </p>
-          </div>
-        </AnimatedSection>
-        
-        {/* Why Choose Us Section */}
-        <AnimatedSection as="section" id="why-us" className="py-16 md:py-24">
-          <div className="container px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold tracking-tight text-primary">Why Choose AutoVerse?</h2>
-              <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                Experience the difference with our commitment to excellence.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <BenefitCard icon={<ThumbsUp className="w-8 h-8"/>} title="Quality Assurance" description="Every vehicle undergoes a rigorous inspection to ensure it meets our high standards." />
-              <BenefitCard icon={<Handshake className="w-8 h-8"/>} title="Transparent Pricing" description="No hidden fees. We believe in honest, upfront pricing for a hassle-free experience." />
-              <BenefitCard icon={<Wrench className="w-8 h-8"/>} title="Expert Service" description="Our team of certified technicians is here to provide top-tier maintenance and support." />
-              <BenefitCard icon={<ShieldCheck className="w-8 h-8"/>} title="Customer-Centric" description="Your satisfaction is our priority. We're dedicated to providing personalized service." />
-            </div>
-          </div>
-        </AnimatedSection>
-        
-        {/* Services Section */}
-        <AnimatedSection as="section" id="services" className="py-16 md:py-24 bg-card">
-          <div className="container px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold tracking-tight text-primary">Our Services</h2>
-              <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                Everything you need for your automotive journey, all in one place.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <ServiceCard icon={<Car className="w-8 h-8"/>} title="Buy" description="Find your perfect car from our curated collection of new and pre-owned vehicles." />
-              <ServiceCard icon={<Tag className="w-8 h-8"/>} title="Sell" description="Get a competitive, transparent offer for your car in minutes." />
-              <ServiceCard icon={<ArrowRightLeft className="w-8 h-8"/>} title="Swap" description="Trade in your current vehicle for a new one with ease." />
-              <ServiceCard icon={<Banknote className="w-8 h-8"/>} title="Finance" description="Explore flexible financing options tailored to your budget." />
-              <ServiceCard icon={<ShieldCheck className="w-8 h-8"/>} title="Insure" description="Protect your investment with our comprehensive insurance plans." />
-              <ServiceCard icon={<KeyRound className="w-8 h-8"/>} title="Rent / Lease" description="Enjoy the freedom of a car without the long-term commitment." />
-            </div>
-          </div>
-        </AnimatedSection>
-
-        {/* Top Picks Section */}
-        <AnimatedSection as="section" id="featured" className="py-16 md:py-24">
+          </AnimatedSection>
+          
+          {/* Services Section */}
+          <AnimatedSection as="section" id="services" className="py-16 md:py-24 bg-card">
             <div className="container px-4">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">Top Picks of the Month</h2>
-                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        Handpicked for quality, performance, and style. See what's trending.
-                    </p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <FeaturedVehicleCard
-                        imageSrc="/images/tesla-model-s.jpg"
-                        imageHint="electric sedan"
-                        name="2023 Tesla Model S Plaid"
-                        price="$89,990"
-                        status="For Sale"
-                        saleType="Buy Now"
-                    />
-                    <FeaturedVehicleCard
-                        imageSrc="/images/porsche-911.jpg"
-                        imageHint="sports car"
-                        name="2024 Porsche 911 GT3"
-                        price="$182,900"
-                        status="For Sale"
-                        saleType="Bidding"
-                    />
-                    <FeaturedVehicleCard
-                        imageSrc="/images/mustang-mach-e.jpg"
-                        imageHint="electric suv"
-                        name="2023 Ford Mustang Mach-E"
-                        price="$45,995"
-                        status="Sold"
-                    />
-                </div>
-                 <div className="text-center mt-12">
-                    <Button asChild size="lg">
-                        <Link href="/buy">View All Inventory</Link>
-                    </Button>
-                </div>
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-bold tracking-tight text-primary">Our Services</h2>
+                <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                  Everything you need for your automotive journey, all in one place.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <ServiceCard icon={<Car className="w-8 h-8"/>} title="Buy" description="Find your perfect car from our curated collection of new and pre-owned vehicles." />
+                <ServiceCard icon={<Tag className="w-8 h-8"/>} title="Sell" description="Get a competitive, transparent offer for your car in minutes." />
+                <ServiceCard icon={<ArrowRightLeft className="w-8 h-8"/>} title="Swap" description="Trade in your current vehicle for a new one with ease." />
+                <ServiceCard icon={<Banknote className="w-8 h-8"/>} title="Finance" description="Explore flexible financing options tailored to your budget." />
+                <ServiceCard icon={<ShieldCheck className="w-8 h-8"/>} title="Insure" description="Protect your investment with our comprehensive insurance plans." />
+                <ServiceCard icon={<KeyRound className="w-8 h-8"/>} title="Rent / Lease" description="Enjoy the freedom of a car without the long-term commitment." />
+              </div>
             </div>
-        </AnimatedSection>
-        
-        {/* Testimonials Section */}
-        <AnimatedSection as="section" id="testimonials" className="py-16 md:py-24 bg-card">
-            <div className="container px-4">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">What Our Customers Say</h2>
-                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        Real stories from satisfied drivers.
-                    </p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <TestimonialCard
-                        quote="The entire process was incredibly smooth and transparent. I found the perfect car at a great price. Highly recommend AutoVerse!"
-                        author="Sarah J."
-                        avatar="/images/avatar-1.jpg"
-                    />
-                    <TestimonialCard
-                        quote="I've never had a better car buying experience. The staff was friendly, knowledgeable, and not pushy at all. A+"
-                        author="Michael B."
-                        avatar="/images/avatar-2.jpg"
-                    />
-                    <TestimonialCard
-                        quote="Selling my car through AutoVerse was a breeze. They gave me a fair offer instantly, and the paperwork was handled professionally."
-                        author="Emily K."
-                        avatar="/images/avatar-3.jpg"
-                    />
-                    <TestimonialCard
-                        quote="The financing options were flexible and easy to understand. I got a great rate, and the team was super helpful throughout the process."
-                        author="David L."
-                        avatar="/images/avatar-4.jpg"
-                    />
-                    <TestimonialCard
-                        quote="I was hesitant to buy a car online, but AutoVerse exceeded all my expectations. The virtual tour was fantastic, and the car was even better in person."
-                        author="Jessica P."
-                        avatar="/images/avatar-5.jpg"
-                    />
-                    <TestimonialCard
-                        quote="Top-notch service from start to finish. They handled my trade-in seamlessly and gave me a great deal on my new SUV. I'll be back for my next purchase!"
-                        author="Chris T."
-                        avatar="/images/avatar-6.jpg"
-                    />
-                </div>
-            </div>
-        </AnimatedSection>
+          </AnimatedSection>
 
-        {/* Contact Us Section */}
-        <AnimatedSection as="section" id="contact" className="py-16 md:py-24">
-          <div className="container px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold tracking-tight text-primary">Feedback & Help</h2>
-              <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                Have questions or feedback? We'd love to hear from you.
-              </p>
+          {/* Top Picks Section */}
+          <AnimatedSection as="section" id="featured" className="py-16 md:py-24">
+              <div className="container px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl font-bold tracking-tight text-primary">Top Picks of the Month</h2>
+                      <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                          Handpicked for quality, performance, and style. See what's trending.
+                      </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                      {featuredVehicles.map((vehicle) => (
+                          <FeaturedVehicleCard
+                              key={vehicle.id}
+                              vehicle={vehicle}
+                              onPlaceBidClick={handlePlaceBidClick}
+                          />
+                      ))}
+                  </div>
+                   <div className="text-center mt-12">
+                      <Button asChild size="lg">
+                          <Link href="/buy">View All Inventory</Link>
+                      </Button>
+                  </div>
+              </div>
+          </AnimatedSection>
+          
+          {/* Testimonials Section */}
+          <AnimatedSection as="section" id="testimonials" className="py-16 md:py-24 bg-card">
+              <div className="container px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl font-bold tracking-tight text-primary">What Our Customers Say</h2>
+                      <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                          Real stories from satisfied drivers.
+                      </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                      <TestimonialCard
+                          quote="The entire process was incredibly smooth and transparent. I found the perfect car at a great price. Highly recommend AutoVerse!"
+                          author="Sarah J."
+                          avatar="/images/avatar-1.jpg"
+                      />
+                      <TestimonialCard
+                          quote="I've never had a better car buying experience. The staff was friendly, knowledgeable, and not pushy at all. A+"
+                          author="Michael B."
+                          avatar="/images/avatar-2.jpg"
+                      />
+                      <TestimonialCard
+                          quote="Selling my car through AutoVerse was a breeze. They gave me a fair offer instantly, and the paperwork was handled professionally."
+                          author="Emily K."
+                          avatar="/images/avatar-3.jpg"
+                      />
+                       <TestimonialCard
+                          quote="The financing options were flexible and easy to understand. I got a great rate, and the team was super helpful throughout the process."
+                          author="David L."
+                          avatar="/images/avatar-4.jpg"
+                      />
+                      <TestimonialCard
+                          quote="I was hesitant to buy a car online, but AutoVerse exceeded all my expectations. The virtual tour was fantastic, and the car was even better in person."
+                          author="Jessica P."
+                          avatar="/images/avatar-5.jpg"
+                      />
+                      <TestimonialCard
+                          quote="Top-notch service from start to finish. They handled my trade-in seamlessly and gave me a great deal on my new SUV. I'll be back for my next purchase!"
+                          author="Chris T."
+                          avatar="/images/avatar-6.jpg"
+                      />
+                  </div>
+              </div>
+          </AnimatedSection>
+
+          {/* Contact Us Section */}
+          <AnimatedSection as="section" id="contact" className="py-16 md:py-24">
+            <div className="container px-4">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-bold tracking-tight text-primary">Feedback & Help</h2>
+                <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                  Have questions or feedback? We'd love to hear from you.
+                </p>
+              </div>
+              <div className="max-w-4xl mx-auto">
+                <ContactForm />
+              </div>
             </div>
-            <div className="max-w-4xl mx-auto">
-              <ContactForm />
-            </div>
-          </div>
-        </AnimatedSection>
-      </main>
-      <Footer />
-    </div>
+          </AnimatedSection>
+        </main>
+        <Footer />
+      </div>
+      <BidDialog vehicle={selectedVehicle} open={!!selectedVehicle} onOpenChange={(isOpen) => !isOpen && setSelectedVehicle(null)} />
+    </>
   );
 }
 
@@ -235,15 +271,12 @@ function ServiceCard({ icon, title, description }: { icon: ReactNode; title: str
 }
 
 type FeaturedVehicleCardProps = {
-  imageSrc: string;
-  imageHint: string;
-  name: string;
-  price: string;
-  status: 'For Sale' | 'Sold';
-  saleType?: 'Bidding' | 'Buy Now';
+  vehicle: Vehicle;
+  onPlaceBidClick: (vehicle: Vehicle) => void;
 };
 
-function FeaturedVehicleCard({ imageSrc, imageHint, name, price, status, saleType }: FeaturedVehicleCardProps) {
+function FeaturedVehicleCard({ vehicle, onPlaceBidClick }: FeaturedVehicleCardProps) {
+  const { imageSrc, imageHint, name, price, status, saleType, id } = vehicle;
   const isSold = status === 'Sold';
   const isBidding = saleType === 'Bidding';
   
@@ -255,6 +288,14 @@ function FeaturedVehicleCard({ imageSrc, imageHint, name, price, status, saleTyp
 
   const currentStatus = isSold ? 'Sold' : saleType!;
   const { text, icon, className } = statusConfig[currentStatus];
+
+  const handleButtonClick = () => {
+    if (isBidding) {
+      onPlaceBidClick(vehicle);
+    } else {
+      // Potentially navigate to a buy now page or do nothing
+    }
+  };
 
   return (
     <Card className="overflow-hidden group flex flex-col">
@@ -277,13 +318,14 @@ function FeaturedVehicleCard({ imageSrc, imageHint, name, price, status, saleTyp
         <div>
           <p className="text-2xl font-bold text-primary">{price}</p>
         </div>
-        <Button className="w-full mt-4" disabled={isSold}>
+        <Button className="w-full mt-4" disabled={isSold} onClick={handleButtonClick}>
           {isSold ? 'View Details' : isBidding ? 'Place Bid' : 'Buy Now'}
         </Button>
       </CardContent>
     </Card>
   );
 }
+
 
 function BenefitCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
   return (
@@ -316,3 +358,6 @@ function TestimonialCard({ quote, author, avatar }: { quote: string; author: str
         </Card>
     );
 }
+
+
+    
