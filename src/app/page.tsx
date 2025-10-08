@@ -75,10 +75,25 @@ export default function Home() {
   };
 
   const handleBuyNowClick = (vehicle: Vehicle) => {
-    if (vehicle.saleType === 'Buy Now') {
+    if (vehicle.saleType === 'Buy Now' && vehicle.status !== 'Sold') {
       setSelectedBuyVehicle(vehicle);
     }
   };
+
+  const handleCardButtonClick = (vehicle: Vehicle) => {
+    if (vehicle.status === 'Sold') {
+      const page = vehicle.saleType === 'Bidding' ? 'bidding' : 'purchase';
+      window.location.href = `/${page}/${vehicle.id}`;
+      return;
+    }
+
+    if (vehicle.saleType === 'Bidding') {
+      handlePlaceBidClick(vehicle);
+    } else if (vehicle.saleType === 'Buy Now') {
+      handleBuyNowClick(vehicle);
+    }
+  };
+
 
   return (
     <>
@@ -193,8 +208,7 @@ export default function Home() {
                           <FeaturedVehicleCard
                               key={vehicle.id}
                               vehicle={vehicle}
-                              onPlaceBidClick={handlePlaceBidClick}
-                              onBuyNowClick={handleBuyNowClick}
+                              onButtonClick={handleCardButtonClick}
                           />
                       ))}
                   </div>
@@ -291,15 +305,13 @@ function ServiceCard({ icon, title, description }: { icon: ReactNode; title: str
 
 type FeaturedVehicleCardProps = {
   vehicle: Vehicle;
-  onPlaceBidClick: (vehicle: Vehicle) => void;
-  onBuyNowClick: (vehicle: Vehicle) => void;
+  onButtonClick: (vehicle: Vehicle) => void;
 };
 
-function FeaturedVehicleCard({ vehicle, onPlaceBidClick, onBuyNowClick }: FeaturedVehicleCardProps) {
+function FeaturedVehicleCard({ vehicle, onButtonClick }: FeaturedVehicleCardProps) {
   const { imageSrc, imageHint, name, price, status, saleType, id, discount } = vehicle;
   const isSold = status === 'Sold';
   const isBidding = saleType === 'Bidding';
-  const isBuyNow = saleType === 'Buy Now';
   
   const statusConfig = {
     'Sold': { text: 'Sold', icon: <CheckCircle />, className: 'bg-green-100 text-green-800' },
@@ -309,14 +321,6 @@ function FeaturedVehicleCard({ vehicle, onPlaceBidClick, onBuyNowClick }: Featur
 
   const currentStatus = isSold ? 'Sold' : saleType!;
   const { text, icon, className } = statusConfig[currentStatus];
-
-  const handleButtonClick = () => {
-    if (isBidding) {
-      onPlaceBidClick(vehicle);
-    } else if (isBuyNow) {
-      onBuyNowClick(vehicle);
-    }
-  };
 
   return (
     <Card className="overflow-hidden group flex flex-col">
@@ -344,7 +348,7 @@ function FeaturedVehicleCard({ vehicle, onPlaceBidClick, onBuyNowClick }: Featur
         <div>
           <p className="text-2xl font-bold text-primary">{price}</p>
         </div>
-        <Button className="w-full mt-4" disabled={isSold} onClick={handleButtonClick}>
+        <Button className="w-full mt-4" disabled={isSold} onClick={() => onButtonClick(vehicle)}>
           {isSold ? 'View Details' : isBidding ? 'Place Bid' : 'Buy Now'}
         </Button>
       </CardContent>
@@ -385,6 +389,8 @@ function TestimonialCard({ quote, author, avatar }: { quote: string; author: str
     );
 }
 
+
+    
 
     
 

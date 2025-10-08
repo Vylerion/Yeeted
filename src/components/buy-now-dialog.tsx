@@ -24,7 +24,7 @@ interface BuyNowDialogProps {
 }
 
 export function BuyNowDialog({ vehicle, open, onOpenChange }: BuyNowDialogProps) {
-  if (!vehicle || vehicle.saleType !== 'Buy Now') return null;
+  if (!vehicle || vehicle.saleType !== 'Buy Now' || vehicle.status === 'Sold') return null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -79,3 +79,5 @@ export function BuyNowDialog({ vehicle, open, onOpenChange }: BuyNowDialogProps)
     </Dialog>
   );
 }
+
+    
