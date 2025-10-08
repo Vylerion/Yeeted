@@ -27,7 +27,7 @@ const sellCarFormSchema = z.object({
   year: z.coerce.number().min(1900, { message: "Please enter a valid year." }).max(new Date().getFullYear() + 1, { message: "Year cannot be in the future." }),
   options: z.string().optional(),
   faults: z.string().optional(),
-  serviceHistory: z.string().optional(),
+  serviceHistory: z.string().min(10, { message: "Please provide service history details (min. 10 characters)." }),
   mods: z.string().optional(),
 });
 
