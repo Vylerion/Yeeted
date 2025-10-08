@@ -390,3 +390,5 @@ function TestimonialCard({ quote, author, avatar }: { quote: string; author: str
         </Card>
     );
 }
+
+    
