@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -61,8 +60,8 @@ export default function PrivacyPage() {
           body: "Utilizziamo le informazioni che raccogliamo per fornire, mantenere e migliorare i nostri servizi, incluso per elaborare transazioni, sviluppare nuovi prodotti e personalizzare la tua esperienza su AutoVerse."
         },
         {
-            heading:g: "3. Sicurezza dei dati",
-            body: "Adottiamo misure ragionevoli per proteggere le informazioni su di te da perdita, furto, uso improprio и accesso non autorizzato, divulgazione, alterazione e distruzione."
+            heading: "3. Sicurezza dei dati",
+            body: "Adottiamo misure ragionevoli per proteggere le informazioni su di te da perdita, furto, uso improprio e accesso non autorizzato, divulgazione, alterazione e distruzione."
         }
       ]
     },
@@ -161,5 +160,3 @@ export default function PrivacyPage() {
     </div>
   );
 }
-
-    
