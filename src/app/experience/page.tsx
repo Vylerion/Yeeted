@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -42,7 +43,7 @@ const options = [
     imageHint: 'car finance',
   },
   {
-    href: '#',
+    href: '/insure',
     icon: <ShieldCheck className="w-10 h-10" />,
     title: 'Insure',
     description: 'Protect your vehicle with our reliable insurance options. We partner with top insurance providers to offer comprehensive coverage that gives you peace of mind on the road. Get a quote and compare plans easily.',

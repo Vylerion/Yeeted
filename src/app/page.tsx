@@ -182,7 +182,9 @@ export default function Home() {
                 <Link href="/finance">
                   <ServiceCard icon={<Banknote className="w-8 h-8"/>} title="Finance" description="Explore flexible financing options tailored to your budget." />
                 </Link>
-                <ServiceCard icon={<ShieldCheck className="w-8 h-8"/>} title="Insure" description="Protect your investment with our comprehensive insurance plans." />
+                <Link href="/insure">
+                  <ServiceCard icon={<ShieldCheck className="w-8 h-8"/>} title="Insure" description="Protect your investment with our comprehensive insurance plans." />
+                </Link>
                 <ServiceCard icon={<KeyRound className="w-8 h-8"/>} title="Rent / Lease" description="Enjoy the freedom of a car without the long-term commitment." />
               </div>
             </div>
