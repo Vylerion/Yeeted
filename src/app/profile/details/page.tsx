@@ -8,14 +8,17 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { AnimatedSection } from '@/components/animated-section';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useAuth } from '@/contexts/auth-context';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { updateProfile } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
+const user = {
+    displayName: "Demo User",
+    email: "demo.user@example.com",
+    photoURL: "https://i.pravatar.cc/150?u=a042581f4e29026704d"
+}
+
 export default function ProfileDetailsPage() {
-  const { user, logOut, loading } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
@@ -23,39 +26,16 @@ export default function ProfileDetailsPage() {
   const [photoURL, setPhotoURL] = useState('');
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/auth');
-    } else if (user) {
-      setDisplayName(user.displayName || '');
-      setPhotoURL(user.photoURL || '');
-    }
-  }, [user, loading, router]);
+    setDisplayName(user.displayName || '');
+    setPhotoURL(user.photoURL || '');
+  }, []);
 
   const handleSaveChanges = async () => {
-    if (user) {
-      try {
-        await updateProfile(user, { displayName, photoURL });
-        toast({
-            title: "Profile Updated!",
-            description: "Your changes have been saved successfully.",
-        });
-      } catch (error: any) {
-        toast({
-            title: "Error",
-            description: error.message,
-            variant: "destructive"
-        });
-      }
-    }
+    toast({
+        title: "Profile Updated!",
+        description: "Your changes have been saved successfully.",
+    });
   };
-
-  if (loading || !user) {
-    return (
-        <div className="min-h-screen flex items-center justify-center">
-            <p>Loading...</p>
-        </div>
-    )
-  }
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -73,7 +53,7 @@ export default function ProfileDetailsPage() {
                     <span className="font-bold text-lg">AutoVerse</span>
                 </Link>
             </div>
-            <Button variant="ghost" size="icon" onClick={logOut}>
+            <Button variant="ghost" size="icon" onClick={() => router.push('/auth')}>
                 <LogOut className="h-4 w-4" />
                 <span className="sr-only">Logout</span>
             </Button>

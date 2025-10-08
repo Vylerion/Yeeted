@@ -12,13 +12,24 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 import { Menu } from 'lucide-react';
-import { useAuth } from '@/contexts/auth-context';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { useState } from 'react';
+
+// This is a mock user. In a real app, you'd get this from your auth state.
+const mockUser = {
+  email: 'demo@example.com',
+  photoURL: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
+  displayName: 'Demo User',
+};
 
 
 export function Header() {
-  const { user, logOut } = useAuth();
+  const [user, setUser] = useState<typeof mockUser | null>(mockUser); // Set to mockUser to show logged in state, null for logged out
   
+  const logOut = () => {
+      setUser(null);
+  }
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between">

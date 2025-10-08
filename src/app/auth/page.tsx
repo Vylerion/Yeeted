@@ -9,7 +9,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Car } from 'lucide-react';
-import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle } from 'lucide-react';
@@ -48,7 +47,6 @@ function AutoTempestIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function AuthPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const { signUp, signIn, signInWithGoogle, signInWithApple } = useAuth();
 
   const [nameUp, setNameUp] = useState('');
   const [emailUp, setEmailUp] = useState('');
@@ -57,61 +55,34 @@ export default function AuthPage() {
   const [passwordIn, setPasswordIn] = useState('');
   const [error, setError] = useState<string | null>(null);
 
-  const isValidEmail = (email: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  };
 
   const handleSignUp = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!isValidEmail(emailUp)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    try {
-      await signUp(emailUp, passwordUp);
-      toast({
+    toast({
         title: "Account Created!",
         description: "You've successfully signed up. Welcome to AutoVerse!",
-      });
-      router.push('/profile');
-    } catch (err: any) {
-      setError(err.message);
-    }
+    });
+    router.push('/profile');
   };
   
   const handleSignIn = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
-     if (!isValidEmail(emailIn)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    try {
-      await signIn(emailIn, passwordIn);
-       toast({
-        title: "Signed In!",
-        description: "Welcome back to AutoVerse!",
-      });
-      router.push('/profile');
-    } catch (err: any) {
-      setError(err.message);
-    }
+    toast({
+    title: "Signed In!",
+    description: "Welcome back to AutoVerse!",
+    });
+    router.push('/profile');
   };
 
   const handleSocialSignIn = async (provider: 'google' | 'apple') => {
     setError(null);
-    try {
-      const signInMethod = provider === 'google' ? signInWithGoogle : signInWithApple;
-      await signInMethod();
-      toast({
-        title: "Signed In!",
-        description: `Welcome to AutoVerse!`,
-      });
-      router.push('/profile');
-    } catch (err: any) {
-      setError(err.message);
-    }
+    toast({
+    title: "Signed In!",
+    description: `Welcome to AutoVerse!`,
+    });
+    router.push('/profile');
   };
 
   return (

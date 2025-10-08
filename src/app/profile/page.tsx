@@ -7,27 +7,17 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { AnimatedSection } from '@/components/animated-section';
-import { useAuth } from '@/contexts/auth-context';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
+const user = {
+    displayName: "Demo User",
+    email: "demo.user@example.com",
+    photoURL: "https://i.pravatar.cc/150?u=a042581f4e29026704d"
+}
+
 export default function ProfilePage() {
-  const { user, logOut, loading } = useAuth();
   const router = useRouter();
-
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push('/auth');
-    }
-  }, [user, loading, router]);
-
-  if (loading || !user) {
-    return (
-        <div className="min-h-screen flex items-center justify-center">
-            <p>Loading...</p>
-        </div>
-    )
-  }
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -45,7 +35,7 @@ export default function ProfilePage() {
                     <span className="font-bold text-lg">AutoVerse</span>
                 </Link>
             </div>
-            <Button variant="ghost" size="icon" onClick={logOut}>
+            <Button variant="ghost" size="icon" onClick={() => router.push('/auth')}>
                 <LogOut className="h-4 w-4" />
                 <span className="sr-only">Logout</span>
             </Button>
