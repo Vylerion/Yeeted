@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -10,10 +11,13 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from './ui/button';
-import { Users, Landmark, User } from 'lucide-react';
+import { Users, Landmark, User, Gavel } from 'lucide-react';
 import type { Vehicle } from '@/lib/types';
 import { Separator } from './ui/separator';
 import Link from 'next/link';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { useToast } from '@/hooks/use-toast';
 
 interface BidDialogProps {
   vehicle: Vehicle | null;
@@ -22,7 +26,29 @@ interface BidDialogProps {
 }
 
 export function BidDialog({ vehicle, open, onOpenChange }: BidDialogProps) {
+  const { toast } = useToast();
+  const [bidAmount, setBidAmount] = useState('');
+
   if (!vehicle || !vehicle.biddingInfo) return null;
+
+  const handlePlaceBid = () => {
+    if (!bidAmount) {
+        toast({
+            variant: "destructive",
+            title: "Invalid Bid",
+            description: "Please enter a bid amount.",
+        });
+        return;
+    }
+    toast({
+        title: "Bid Placed!",
+        description: `Your bid of $${bidAmount} for the ${vehicle.name} has been placed.`,
+    });
+    onOpenChange(false);
+  };
+
+  const currentBidNumber = parseFloat(vehicle.price.replace(/[$,]/g, ''));
+  const nextBidSuggestion = Math.ceil((currentBidNumber + 500) / 500) * 500;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -39,6 +65,17 @@ export function BidDialog({ vehicle, open, onOpenChange }: BidDialogProps) {
                 <p className="text-muted-foreground">Current Bid</p>
                 <p className="font-bold text-lg text-primary">{vehicle.price}</p>
             </div>
+            <Separator />
+             <div className="space-y-2">
+                <Label htmlFor="bid-amount">Your Bid</Label>
+                <Input 
+                    id="bid-amount" 
+                    type="number" 
+                    placeholder={`e.g., ${nextBidSuggestion.toLocaleString()}`}
+                    value={bidAmount}
+                    onChange={(e) => setBidAmount(e.target.value)}
+                />
+             </div>
             <Separator />
             <div className="grid grid-cols-2 gap-4 text-center">
                 <div className="p-3 bg-muted rounded-lg">
@@ -65,16 +102,15 @@ export function BidDialog({ vehicle, open, onOpenChange }: BidDialogProps) {
              </div>
         </div>
 
-        <DialogFooter>
-            <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button asChild>
-                <Link href={`/bidding/${vehicle.id}`}>Go to Bidding Page</Link>
+        <DialogFooter className="sm:justify-between gap-2">
+            <Button asChild variant="outline">
+                <Link href={`/bidding/${vehicle.id}`}>More Details</Link>
+            </Button>
+            <Button onClick={handlePlaceBid}>
+                <Gavel className="mr-2 h-4 w-4" /> Place Bid
             </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   );
 }
-
-
-    
