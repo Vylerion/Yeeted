@@ -250,7 +250,17 @@ export default function PurchasePage({ params }: { params: { id: string } }) {
 
 
 function SpecialOfferCard({ vehicle }: { vehicle: Vehicle }) {
-  const { imageSrc, imageHint, name, price, id, discount, originalPrice } = vehicle;
+  const { imageSrc, imageHint, name, price, id, discount, originalPrice, status, saleType } = vehicle;
+  const isSold = status === 'Sold';
+  
+  const statusConfig = {
+    'Sold': { text: 'Sold', icon: <CheckCircle />, className: 'bg-green-100 text-green-800' },
+    'Bidding': { text: 'Bidding', icon: <Gavel />, className: 'bg-orange-100 text-orange-800' },
+    'Buy Now': { text: 'Buy Now', icon: <ShoppingCart />, className: 'bg-blue-100 text-blue-800' },
+  };
+
+  const currentStatus = isSold ? 'Sold' : saleType!;
+  const statusBadge = statusConfig[currentStatus];
 
   return (
     <Card className="overflow-hidden group flex flex-col">
@@ -264,9 +274,14 @@ function SpecialOfferCard({ vehicle }: { vehicle: Vehicle }) {
               className="object-cover transition-transform duration-500 group-hover:scale-110"
             />
             {discount && (
-                 <Badge variant="destructive" className="absolute top-2 right-2 flex items-center gap-1">
+                 <Badge variant="destructive" className="absolute top-2 left-2 flex items-center gap-1">
                     <PercentSquare className="h-4 w-4"/> {discount}
                 </Badge>
+            )}
+            {statusBadge && (
+              <Badge className={`absolute top-2 right-2 flex items-center gap-1 ${statusBadge.className}`}>
+                {statusBadge.icon} {statusBadge.text}
+              </Badge>
             )}
           </div>
        </Link>
@@ -296,3 +311,5 @@ function SpecialOfferCard({ vehicle }: { vehicle: Vehicle }) {
     </Card>
   );
 }
+
+    

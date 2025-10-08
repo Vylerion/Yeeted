@@ -8,7 +8,7 @@ import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft, Star, ThumbsUp, Wrench, Handshake, Gavel, ShoppingCart, CheckCircle } from 'lucide-react';
+import { Car, ShieldCheck, Banknote, Tag, KeyRound, ArrowRightLeft, Star, ThumbsUp, Wrench, Handshake, Gavel, ShoppingCart, CheckCircle, PercentSquare } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { AnimatedImage } from '@/components/animated-image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -59,6 +59,8 @@ const featuredVehicles: Vehicle[] = [
       saleType: 'Buy Now',
       dealerName: 'All-American Auto',
       dealerLocation: 'Detroit, MI',
+      discount: '$2,000 Off',
+      originalPrice: '$47,995'
   },
 ];
 
@@ -294,7 +296,7 @@ type FeaturedVehicleCardProps = {
 };
 
 function FeaturedVehicleCard({ vehicle, onPlaceBidClick, onBuyNowClick }: FeaturedVehicleCardProps) {
-  const { imageSrc, imageHint, name, price, status, saleType, id } = vehicle;
+  const { imageSrc, imageHint, name, price, status, saleType, id, discount } = vehicle;
   const isSold = status === 'Sold';
   const isBidding = saleType === 'Bidding';
   const isBuyNow = saleType === 'Buy Now';
@@ -326,6 +328,11 @@ function FeaturedVehicleCard({ vehicle, onPlaceBidClick, onBuyNowClick }: Featur
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-110"
         />
+        {discount && (
+          <Badge variant="destructive" className="absolute top-2 left-2 flex items-center gap-1">
+            <PercentSquare className="h-4 w-4" /> {discount}
+          </Badge>
+        )}
         <Badge className={cn("absolute top-2 right-2 flex items-center gap-1", className)}>
             {icon} {text}
         </Badge>
@@ -378,5 +385,7 @@ function TestimonialCard({ quote, author, avatar }: { quote: string; author: str
     );
 }
 
+
+    
 
     

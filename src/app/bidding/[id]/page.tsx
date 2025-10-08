@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Car, Users, Landmark, User, Gavel, ShoppingCart, CheckCircle } from 'lucide-react';
+import { ArrowLeft, Car, Users, Landmark, User, Gavel, ShoppingCart, CheckCircle, PercentSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -189,7 +189,7 @@ export default function BiddingPage({ params }: { params: { id: string } }) {
 
 
 function FeaturedVehicleCard({ vehicle }: { vehicle: Vehicle }) {
-  const { imageSrc, imageHint, name, price, status, saleType, id } = vehicle;
+  const { imageSrc, imageHint, name, price, status, saleType, id, discount } = vehicle;
   const isSold = status === 'Sold';
   const isBidding = saleType === 'Bidding';
   
@@ -213,6 +213,11 @@ function FeaturedVehicleCard({ vehicle }: { vehicle: Vehicle }) {
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-110"
             />
+            {discount && (
+              <Badge variant="destructive" className="absolute top-2 left-2 flex items-center gap-1">
+                <PercentSquare className="h-4 w-4" /> {discount}
+              </Badge>
+            )}
             <Badge className={cn("absolute top-2 right-2 flex items-center gap-1", className)}>
                 {icon} {text}
             </Badge>
@@ -240,4 +245,5 @@ function FeaturedVehicleCard({ vehicle }: { vehicle: Vehicle }) {
   );
 }
 
+    
     
