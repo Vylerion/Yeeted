@@ -3,6 +3,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, Car, Users, Landmark, User, Gavel, ShoppingCart, CheckCircle, MapPin, Gauge, Calendar, Wrench, PercentSquare, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -118,6 +119,7 @@ const vehicles: Vehicle[] = [
 ];
 
 export default function PurchasePage({ params }: { params: { id: string } }) {
+  const router = useRouter();
   const vehicle = vehicles.find(v => v.id === params.id);
   const specialOffers = vehicles.filter(v => v.id !== params.id && v.discount);
 
@@ -136,11 +138,9 @@ export default function PurchasePage({ params }: { params: { id: string } }) {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center">
-            <Button variant="ghost" size="icon" asChild>
-                <Link href="/buy">
-                    <ArrowLeft className="h-4 w-4" />
-                    <span className="sr-only">Back to Listings</span>
-                </Link>
+            <Button variant="ghost" size="icon" onClick={() => router.back()}>
+                <ArrowLeft className="h-4 w-4" />
+                <span className="sr-only">Back</span>
             </Button>
             <div className="flex-1 text-center">
                 <Link href="/" className="flex items-center gap-2 justify-center">
@@ -311,5 +311,3 @@ function SpecialOfferCard({ vehicle }: { vehicle: Vehicle }) {
     </Card>
   );
 }
-
-    

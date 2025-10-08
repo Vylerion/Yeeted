@@ -2,6 +2,7 @@
 "use client";
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, Car, Handshake, Upload, Bot, DollarSign, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -41,6 +42,7 @@ const sellCarFormSchema = z.object({
 export type SellCarFormValues = z.infer<typeof sellCarFormSchema>;
 
 export default function SellPage() {
+  const router = useRouter();
   const { toast } = useToast();
   const [aiPrice, setAiPrice] = useState<EvaluatePriceOutput | null>(null);
   const [isLoadingPrice, setIsLoadingPrice] = useState(false);
@@ -107,11 +109,9 @@ export default function SellPage() {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center">
-            <Button variant="ghost" size="icon" asChild>
-                <Link href="/experience">
-                    <ArrowLeft className="h-4 w-4" />
-                    <span className="sr-only">Back to Services</span>
-                </Link>
+            <Button variant="ghost" size="icon" onClick={() => router.back()}>
+                <ArrowLeft className="h-4 w-4" />
+                <span className="sr-only">Back</span>
             </Button>
             <div className="flex-1 text-center">
                 <Link href="/" className="flex items-center gap-2 justify-center">

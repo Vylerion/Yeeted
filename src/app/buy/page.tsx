@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, Car, Heart, MapPin, Gauge, Store, CheckCircle, Wrench } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -157,17 +158,16 @@ const cars: CarType[] = [
 
 export default function BuyPage() {
   const [selectedCar, setSelectedCar] = useState<CarType | null>(null);
+  const router = useRouter();
 
   return (
     <>
       <div className="min-h-screen flex flex-col">
         <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
           <div className="container flex h-14 max-w-screen-2xl items-center">
-              <Button variant="ghost" size="icon" asChild>
-                  <Link href="/experience">
-                      <ArrowLeft className="h-4 w-4" />
-                      <span className="sr-only">Back to Experiences</span>
-                  </Link>
+              <Button variant="ghost" size="icon" onClick={() => router.back()}>
+                  <ArrowLeft className="h-4 w-4" />
+                  <span className="sr-only">Back</span>
               </Button>
               <div className="flex-1 text-center">
                   <Link href="/" className="flex items-center gap-2 justify-center">
@@ -238,5 +238,3 @@ export default function BuyPage() {
     </>
   );
 }
-
-    
