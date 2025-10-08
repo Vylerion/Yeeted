@@ -101,6 +101,24 @@ export default function TermsPage() {
             body: "AutoVerse保留随时更改这些条款的权利，因此您应定期查看这些条款。您继续使用本网站将被视为接受更新或修订的条款。"
         }
       ]
+    },
+    {
+      lang: "French (Français)",
+      title: "Conditions d'Utilisation",
+      content: [
+        {
+          heading: "1. Introduction",
+          body: "Bienvenue sur AutoVerse. Ce sont nos termes et conditions d'utilisation du site web, auxquels vous pouvez accéder de plusieurs manières. Ces termes et conditions s'appliquent chaque fois que vous accédez au site, quel que soit l'appareil."
+        },
+        {
+          heading: "2. Utilisation de ce site",
+          body: "En utilisant ce site, vous acceptez d'être lié par ces termes and conditions. Si vous n'acceptez pas d'être lié par tous les termes suivants, veuillez ne pas accéder, utiliser et/ou contribuer à autoverse.com."
+        },
+        {
+            heading: "3. Modifications de ces termes",
+            body: "AutoVerse se réserve le droit de modifier ces termes de temps à autre et vous devez donc les vérifier régulièrement. Votre utilisation continue de ce site sera considérée comme une acceptation des termes mis à jour ou modifiés."
+        }
+      ]
     }
   ];
 

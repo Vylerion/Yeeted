@@ -19,6 +19,7 @@ import { JapanForm } from '@/components/finance-forms/JapanForm';
 import { CanadaForm } from '@/components/finance-forms/CanadaForm';
 import { ItalyForm } from '@/components/finance-forms/ItalyForm';
 import { ChinaForm } from '@/components/finance-forms/ChinaForm';
+import { FranceForm } from '@/components/finance-forms/FranceForm';
 
 const countries = [
   { value: 'usa', label: 'United States' },
@@ -30,6 +31,7 @@ const countries = [
   { value: 'canada', label: 'Canada' },
   { value: 'italy', label: 'Italy' },
   { value: 'china', label: 'China' },
+  { value: 'france', label: 'France' },
 ];
 
 export default function FinancePage() {
@@ -56,6 +58,8 @@ export default function FinancePage() {
         return <ItalyForm />;
       case 'china':
         return <ChinaForm />;
+      case 'france':
+        return <FranceForm />;
       default:
         return <p>Please select a country to begin.</p>;
     }

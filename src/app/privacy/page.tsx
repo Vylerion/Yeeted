@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -98,6 +99,24 @@ export default function PrivacyPage() {
         {
             heading: "3. 数据安全",
             body: "我们采取合理措施，帮助保护您的信息免遭丢失、盗窃、滥用和未经授权的访问、披露、更改和破坏。"
+        }
+      ]
+    },
+    {
+      lang: "French (Français)",
+      title: "Politique de Confidentialité",
+      content: [
+        {
+          heading: "1. Informations que nous collectons",
+          body: "Nous collectons les informations que vous nous fournissez directement, par exemple lorsque vous créez un compte, remplissez un formulaire ou communiquez avec nous. Cela peut inclure des détails personnels comme votre nom, votre adresse e-mail et votre numéro de téléphone."
+        },
+        {
+          heading: "2. Comment nous utilisons vos informations",
+          body: "Nous utilisons les informations que nous collectons pour fournir, maintenir et améliorer nos services, y compris pour traiter les transactions, développer de nouveaux produits et personnaliser votre expérience sur AutoVerse."
+        },
+        {
+            heading: "3. Sécurité des données",
+            body: "Nous prenons des mesures raisonnables pour aider à protéger les informations vous concernant contre la perte, le vol, l'utilisation abusive et l'accès, la divulgation, l'altération et la destruction non autorisés."
         }
       ]
     }
