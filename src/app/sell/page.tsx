@@ -51,13 +51,13 @@ export default function SellPage() {
     resolver: zodResolver(sellCarFormSchema),
     defaultValues: {
       carName: "",
-      year: undefined,
+      year: "" as unknown as number, // Initialize with empty string
       options: "",
       faults: "",
       serviceHistory: "",
       mods: "",
       images: [],
-      price: undefined,
+      price: "" as unknown as number, // Initialize with empty string
     }
   });
 
@@ -74,7 +74,7 @@ export default function SellPage() {
     setIsLoadingPrice(true);
     setAiPrice(null);
     try {
-      const result = await evaluatePrice({ makeAndModel: carName, year });
+      const result = await evaluatePrice({ makeAndModel: carName, year: Number(year) });
       setAiPrice(result);
     } catch (error) {
       console.error("Error evaluating price:", error);
