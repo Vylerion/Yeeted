@@ -1,12 +1,15 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut } from 'lucide-react';
+import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Megaphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { AnimatedSection } from '@/components/animated-section';
 import { useRouter } from 'next/navigation';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { Separator } from '@/components/ui/separator';
 
 const user = {
     displayName: "Demo User",
@@ -40,7 +43,7 @@ export default function NotificationsPage() {
         </div>
       </header>
 
-      <main className="flex-1 py-12 md:py-20 bg-muted/20">
+      <main className="flex-1 py-12 md:py-20">
         <div className="container px-4">
           <div className="grid md:grid-cols-3 gap-12">
             {/* Left Column: Profile Card & Navigation */}
@@ -83,8 +86,53 @@ export default function NotificationsPage() {
                     <CardTitle>Notifications</CardTitle>
                     <CardDescription>Manage your notification settings.</CardDescription>
                   </CardHeader>
-                  <CardContent>
-                    <p>Notification settings will be available here.</p>
+                  <CardContent className="space-y-8">
+                    <div>
+                        <h3 className="font-semibold mb-4 flex items-center gap-2"><Megaphone className="w-5 h-5" /> Communication Preferences</h3>
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between">
+                                <Label htmlFor="newsletter" className="flex flex-col gap-1">
+                                    <span>Email Newsletter</span>
+                                    <span className="font-normal text-muted-foreground text-sm">Receive updates and news from AutoVerse.</span>
+                                </Label>
+                                <Switch id="newsletter" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <Label htmlFor="promotions" className="flex flex-col gap-1">
+                                    <span>Promotional Offers</span>
+                                    <span className="font-normal text-muted-foreground text-sm">Get notified about special deals and offers.</span>
+                                </Label>
+                                <Switch id="promotions" />
+                            </div>
+                        </div>
+                    </div>
+                    <Separator />
+                     <div>
+                        <h3 className="font-semibold mb-4 flex items-center gap-2"><Bell className="w-5 h-5" /> Bidding Alerts</h3>
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between">
+                                <Label htmlFor="new-bids" className="flex flex-col gap-1">
+                                    <span>New Bids</span>
+                                    <span className="font-normal text-muted-foreground text-sm">Notify me when someone bids on an item I'm watching.</span>
+                                </Label>
+                                <Switch id="new-bids" defaultChecked />
+                            </div>
+                             <div className="flex items-center justify-between">
+                                <Label htmlFor="bidding-wars" className="flex flex-col gap-1">
+                                    <span>Bidding Wars</span>
+                                    <span className="font-normal text-muted-foreground text-sm">Notify me when I am outbid.</span>
+                                </Label>
+                                <Switch id="bidding-wars" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <Label htmlFor="auction-ending" className="flex flex-col gap-1">
+                                    <span>Auction Ending Soon</span>
+                                    <span className="font-normal text-muted-foreground text-sm">Get a reminder before an auction ends.</span>
+                                </Label>
+                                <Switch id="auction-ending" />
+                            </div>
+                        </div>
+                    </div>
                   </CardContent>
                 </Card>
               </AnimatedSection>
