@@ -17,6 +17,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { BidDialog } from '@/components/bid-dialog';
+import { BuyNowDialog } from '@/components/buy-now-dialog';
 import type { Vehicle } from '@/lib/types';
 
 const featuredVehicles: Vehicle[] = [
@@ -51,15 +52,23 @@ const featuredVehicles: Vehicle[] = [
       name: '2023 Ford Mustang Mach-E',
       price: '$45,995',
       status: 'Sold',
+      saleType: 'Buy Now',
   },
 ];
 
 export default function Home() {
-  const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
+  const [selectedBidVehicle, setSelectedBidVehicle] = useState<Vehicle | null>(null);
+  const [selectedBuyVehicle, setSelectedBuyVehicle] = useState<Vehicle | null>(null);
 
   const handlePlaceBidClick = (vehicle: Vehicle) => {
     if (vehicle.saleType === 'Bidding') {
-      setSelectedVehicle(vehicle);
+      setSelectedBidVehicle(vehicle);
+    }
+  };
+
+  const handleBuyNowClick = (vehicle: Vehicle) => {
+    if (vehicle.saleType === 'Buy Now') {
+      setSelectedBuyVehicle(vehicle);
     }
   };
 
@@ -177,6 +186,7 @@ export default function Home() {
                               key={vehicle.id}
                               vehicle={vehicle}
                               onPlaceBidClick={handlePlaceBidClick}
+                              onBuyNowClick={handleBuyNowClick}
                           />
                       ))}
                   </div>
@@ -249,7 +259,8 @@ export default function Home() {
         </main>
         <Footer />
       </div>
-      <BidDialog vehicle={selectedVehicle} open={!!selectedVehicle} onOpenChange={(isOpen) => !isOpen && setSelectedVehicle(null)} />
+      <BidDialog vehicle={selectedBidVehicle} open={!!selectedBidVehicle} onOpenChange={(isOpen) => !isOpen && setSelectedBidVehicle(null)} />
+      <BuyNowDialog vehicle={selectedBuyVehicle} open={!!selectedBuyVehicle} onOpenChange={(isOpen) => !isOpen && setSelectedBuyVehicle(null)} />
     </>
   );
 }
@@ -273,12 +284,14 @@ function ServiceCard({ icon, title, description }: { icon: ReactNode; title: str
 type FeaturedVehicleCardProps = {
   vehicle: Vehicle;
   onPlaceBidClick: (vehicle: Vehicle) => void;
+  onBuyNowClick: (vehicle: Vehicle) => void;
 };
 
-function FeaturedVehicleCard({ vehicle, onPlaceBidClick }: FeaturedVehicleCardProps) {
+function FeaturedVehicleCard({ vehicle, onPlaceBidClick, onBuyNowClick }: FeaturedVehicleCardProps) {
   const { imageSrc, imageHint, name, price, status, saleType, id } = vehicle;
   const isSold = status === 'Sold';
   const isBidding = saleType === 'Bidding';
+  const isBuyNow = saleType === 'Buy Now';
   
   const statusConfig = {
     'Sold': { text: 'Sold', icon: <CheckCircle />, className: 'bg-green-100 text-green-800' },
@@ -292,8 +305,8 @@ function FeaturedVehicleCard({ vehicle, onPlaceBidClick }: FeaturedVehicleCardPr
   const handleButtonClick = () => {
     if (isBidding) {
       onPlaceBidClick(vehicle);
-    } else {
-      // Potentially navigate to a buy now page or do nothing
+    } else if (isBuyNow) {
+      onBuyNowClick(vehicle);
     }
   };
 
