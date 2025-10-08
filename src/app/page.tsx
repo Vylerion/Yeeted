@@ -68,29 +68,17 @@ export default function Home() {
   const [selectedBidVehicle, setSelectedBidVehicle] = useState<Vehicle | null>(null);
   const [selectedBuyVehicle, setSelectedBuyVehicle] = useState<Vehicle | null>(null);
 
-  const handlePlaceBidClick = (vehicle: Vehicle) => {
-    if (vehicle.saleType === 'Bidding') {
-      setSelectedBidVehicle(vehicle);
-    }
-  };
-
-  const handleBuyNowClick = (vehicle: Vehicle) => {
-    if (vehicle.saleType === 'Buy Now' && vehicle.status !== 'Sold') {
-      setSelectedBuyVehicle(vehicle);
-    }
-  };
-
   const handleCardButtonClick = (vehicle: Vehicle) => {
     if (vehicle.status === 'Sold') {
       const page = vehicle.saleType === 'Bidding' ? 'bidding' : 'purchase';
       window.location.href = `/${page}/${vehicle.id}`;
       return;
     }
-
+    
     if (vehicle.saleType === 'Bidding') {
-      handlePlaceBidClick(vehicle);
+      window.location.href = `/bidding/${vehicle.id}`;
     } else if (vehicle.saleType === 'Buy Now') {
-      handleBuyNowClick(vehicle);
+      setSelectedBuyVehicle(vehicle);
     }
   };
 
@@ -322,27 +310,33 @@ function FeaturedVehicleCard({ vehicle, onButtonClick }: FeaturedVehicleCardProp
   const currentStatus = isSold ? 'Sold' : saleType!;
   const { text, icon, className } = statusConfig[currentStatus];
 
+  const pageUrl = isBidding ? `/bidding/${id}` : `/purchase/${id}`;
+
   return (
     <Card className="overflow-hidden group flex flex-col">
-      <div className="relative aspect-video overflow-hidden">
-        <AnimatedImage
-          src={imageSrc}
-          alt={name}
-          data-ai-hint={imageHint}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
-        />
-        {discount && (
-          <Badge variant="destructive" className="absolute top-2 left-2 flex items-center gap-1">
-            <PercentSquare className="h-4 w-4" /> {discount}
-          </Badge>
-        )}
-        <Badge className={cn("absolute top-2 right-2 flex items-center gap-1", className)}>
-            {icon} {text}
-        </Badge>
-      </div>
+       <Link href={pageUrl} aria-label={`View details for ${name}`}>
+          <div className="relative aspect-video overflow-hidden">
+            <AnimatedImage
+              src={imageSrc}
+              alt={name}
+              data-ai-hint={imageHint}
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            {discount && (
+              <Badge variant="destructive" className="absolute top-2 left-2 flex items-center gap-1">
+                <PercentSquare className="h-4 w-4" /> {discount}
+              </Badge>
+            )}
+            <Badge className={cn("absolute top-2 right-2 flex items-center gap-1", className)}>
+                {icon} {text}
+            </Badge>
+          </div>
+       </Link>
       <CardHeader>
-        <CardTitle>{name}</CardTitle>
+        <Link href={pageUrl}>
+          <CardTitle>{name}</CardTitle>
+        </Link>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col justify-between">
         <div>
