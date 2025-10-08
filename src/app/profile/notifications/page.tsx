@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Megaphone } from 'lucide-react';
+import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Megaphone, ShoppingCart, Tag, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -88,7 +88,7 @@ export default function NotificationsPage() {
                     <CardDescription>Manage your notification settings.</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Accordion type="multiple" defaultValue={['item-1', 'item-2']} className="w-full">
+                    <Accordion type="multiple" defaultValue={['item-1', 'item-2', 'item-3']} className="w-full">
                       <AccordionItem value="item-1">
                         <AccordionTrigger>
                             <h3 className="font-semibold flex items-center gap-2"><Megaphone className="w-5 h-5" /> Communication Preferences</h3>
@@ -135,6 +135,34 @@ export default function NotificationsPage() {
                                     <span className="font-normal text-muted-foreground text-sm">Get a reminder before an auction ends.</span>
                                 </Label>
                                 <Switch id="auction-ending" />
+                            </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                      <AccordionItem value="item-3">
+                        <AccordionTrigger>
+                            <h3 className="font-semibold flex items-center gap-2"><User className="w-5 h-5" /> Account Activity</h3>
+                        </AccordionTrigger>
+                        <AccordionContent className="space-y-4 pt-4">
+                            <div className="flex items-center justify-between">
+                                <Label htmlFor="purchase-success" className="flex flex-col gap-1">
+                                    <span className="flex items-center gap-2"><ShoppingCart className="w-4 h-4"/> Successful Purchase</span>
+                                    <span className="font-normal text-muted-foreground text-sm">Notify me when a purchase is completed.</span>
+                                </Label>
+                                <Switch id="purchase-success" defaultChecked />
+                            </div>
+                             <div className="flex items-center justify-between">
+                                <Label htmlFor="item-sold" className="flex flex-col gap-1">
+                                    <span className="flex items-center gap-2"><Tag className="w-4 h-4"/> Item Sold</span>
+                                    <span className="font-normal text-muted-foreground text-sm">Notify me when an item I've listed is sold.</span>
+                                </Label>
+                                <Switch id="item-sold" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <Label htmlFor="new-login" className="flex flex-col gap-1">
+                                    <span className="flex items-center gap-2"><ShieldAlert className="w-4 h-4"/> New Login Alert</span>
+                                    <span className="font-normal text-muted-foreground text-sm">Get a security alert for new device logins.</span>
+                                </Label>
+                                <Switch id="new-login" />
                             </div>
                         </AccordionContent>
                       </AccordionItem>
