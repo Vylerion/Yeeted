@@ -89,7 +89,7 @@ export default function FinancePage() {
             <div className="inline-block bg-primary/10 text-primary p-4 rounded-full mb-4">
               <Banknote className="w-10 h-10" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-primary">Welcome to AutoVerse Financing</h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-primary">Financing Your Next Vehicle</h1>
             <p className="mt-4 text-lg max-w-3xl mx-auto text-muted-foreground">
               Your journey to owning your dream car starts here. Get pre-approved for financing with our simple and secure online application. We work with a network of trusted lenders to find the best rates for you, no matter where you are in the world.
             </p>

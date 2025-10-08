@@ -7,6 +7,7 @@ import { ArrowLeft, Car, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { AnimatedSection } from '@/components/animated-section';
 
 export default function PrivacyPage() {
   const router = useRouter();
@@ -142,7 +143,7 @@ export default function PrivacyPage() {
 
       <main className="flex-1 py-12 md:py-20">
         <div className="container px-4">
-          <div className="text-center mb-12">
+          <AnimatedSection className="text-center mb-12">
             <div className="inline-block bg-primary/10 text-primary p-4 rounded-full mb-4">
               <Shield className="w-10 h-10" />
             </div>
@@ -150,30 +151,32 @@ export default function PrivacyPage() {
             <p className="mt-4 text-lg max-w-3xl mx-auto text-muted-foreground">
               Your privacy is important to us.
             </p>
-          </div>
+          </AnimatedSection>
           
-          <Card className="max-w-4xl mx-auto">
-            <CardContent className="p-6">
-              <Accordion type="single" collapsible className="w-full">
-                {sections.map((section, index) => (
-                  <AccordionItem key={index} value={`item-${index}`}>
-                    <AccordionTrigger className="text-xl font-semibold">{section.lang}</AccordionTrigger>
-                    <AccordionContent className="pt-4">
-                      <h2 className="text-2xl font-bold mb-4">{section.title}</h2>
-                      <div className="space-y-4">
-                        {section.content.map((item, itemIndex) => (
-                          <div key={itemIndex}>
-                            <h3 className="text-lg font-semibold">{item.heading}</h3>
-                            <p className="text-muted-foreground">{item.body}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </CardContent>
-          </Card>
+          <AnimatedSection>
+            <Card className="max-w-4xl mx-auto">
+              <CardContent className="p-6">
+                <Accordion type="single" collapsible className="w-full">
+                  {sections.map((section, index) => (
+                    <AccordionItem key={index} value={`item-${index}`}>
+                      <AccordionTrigger className="text-xl font-semibold">{section.lang}</AccordionTrigger>
+                      <AccordionContent className="pt-4">
+                        <h2 className="text-2xl font-bold mb-4">{section.title}</h2>
+                        <div className="space-y-4">
+                          {section.content.map((item, itemIndex) => (
+                            <div key={itemIndex}>
+                              <h3 className="text-lg font-semibold">{item.heading}</h3>
+                              <p className="text-muted-foreground">{item.body}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </CardContent>
+            </Card>
+          </AnimatedSection>
         </div>
       </main>
     </div>
