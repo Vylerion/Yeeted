@@ -71,6 +71,7 @@ export default function ProfilePage() {
                       <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/billing"><CreditCard className="w-4 h-4" /> Billing</Link></Button>
                       <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/security"><Shield className="w-4 h-4" /> Security</Link></Button>
                       <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/settings"><Settings className="w-4 h-4" /> Settings</Link></Button>
+                       <Button variant="ghost" className="justify-start gap-2" asChild><Link href="/profile/dealer"><Store className="w-4 h-4" /> Dealer</Link></Button>
                     </nav>
                   </CardContent>
                 </Card>
@@ -86,7 +87,9 @@ export default function ProfilePage() {
                   </CardHeader>
                   <CardContent>
                     <CardDescription>Upgrade to a dealer account to list and manage your own inventory.</CardDescription>
-                    <Button className="w-full mt-4">Upgrade Now</Button>
+                    <Button className="w-full mt-4" asChild>
+                        <Link href="/profile/dealer">Upgrade Now</Link>
+                    </Button>
                   </CardContent>
                 </Card>
               </AnimatedSection>
