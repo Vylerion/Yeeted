@@ -20,6 +20,7 @@ const nigeriaFinanceFormSchema = z.object({
   address: z.string().min(5),
   bvn: z.string().length(11, { message: "BVN must be 11 digits."}),
   nin: z.string().length(11, { message: "NIN must be 11 digits."}),
+  tin: z.string().length(11, { message: "TIN must be 11 digits." }),
   employer: z.string().min(2),
   annualIncome: z.coerce.number().min(1),
   loanAmount: z.coerce.number().min(1),
@@ -32,7 +33,7 @@ export function NigeriaForm() {
   const { toast } = useToast();
   const form = useForm<NigeriaFinanceFormValues>({
     resolver: zodResolver(nigeriaFinanceFormSchema),
-    defaultValues: { fullName: "", email: "", phone: "", address: "", bvn: "", nin: "", employer: "", annualIncome: undefined, loanAmount: undefined, consent: false }
+    defaultValues: { fullName: "", email: "", phone: "", address: "", bvn: "", nin: "", tin: "", employer: "", annualIncome: undefined, loanAmount: undefined, consent: false }
   });
 
   const onSubmit = (data: NigeriaFinanceFormValues) => {
@@ -57,6 +58,7 @@ export function NigeriaForm() {
               <FormField control={form.control} name="phone" render={({ field }) => (<FormItem><FormLabel>Phone</FormLabel><FormControl><Input type="tel" {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="bvn" render={({ field }) => (<FormItem><FormLabel>Bank Verification Number (BVN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="nin" render={({ field }) => (<FormItem><FormLabel>National Identification Number (NIN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="tin" render={({ field }) => (<FormItem><FormLabel>Tax Identification Number (TIN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
             </div>
              <FormField control={form.control} name="address" render={({ field }) => (<FormItem><FormLabel>Home Address</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
             <Separator />
