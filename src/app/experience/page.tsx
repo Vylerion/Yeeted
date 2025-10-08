@@ -15,7 +15,7 @@ const options = [
     imageHint: 'car dealership',
   },
   {
-    href: '#',
+    href: '/sell',
     icon: <Tag className="w-10 h-10" />,
     title: 'Sell Your Car',
     description: 'Get a fair, transparent, and instant offer for your car. Our hassle-free process ensures you get the best value for your vehicle without the stress of private sales. We handle all the paperwork for a seamless experience.',
