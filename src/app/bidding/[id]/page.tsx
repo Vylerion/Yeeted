@@ -12,6 +12,7 @@ import { AnimatedSection } from '@/components/animated-section';
 import { AnimatedImage } from '@/components/animated-image';
 import { cn } from '@/lib/utils';
 import type { Vehicle } from '@/lib/types';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 
 // Mock data - in a real app this would come from a database
@@ -175,11 +176,16 @@ export default function BiddingPage({ params }: { params: { id: string } }) {
                     Continue the thrill of the auction with these other exciting vehicles.
                 </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {otherBids.map((v) => (
-                <FeaturedVehicleCard key={v.id} vehicle={v} />
-              ))}
-            </div>
+            <ScrollArea>
+              <div className="flex space-x-8 pb-4">
+                {otherBids.map((v) => (
+                  <div key={v.id} className="w-80 flex-shrink-0">
+                    <FeaturedVehicleCard vehicle={v} />
+                  </div>
+                ))}
+              </div>
+              <ScrollBar orientation="horizontal" />
+            </ScrollArea>
           </AnimatedSection>
         </div>
       </main>
@@ -200,10 +206,10 @@ function FeaturedVehicleCard({ vehicle }: { vehicle: Vehicle }) {
   };
 
   const currentStatus = isSold ? 'Sold' : saleType!;
-  const { text, icon, className } = statusConfig[currentStatus];
+  const { text, icon, className } = statusConfig[currentStatus] || {};
 
   return (
-    <Card className="overflow-hidden group flex flex-col">
+    <Card className="overflow-hidden group flex flex-col h-full">
        <Link href={`/bidding/${id}`} aria-label={`View details for ${name}`}>
           <div className="relative aspect-video overflow-hidden">
             <AnimatedImage
@@ -218,9 +224,11 @@ function FeaturedVehicleCard({ vehicle }: { vehicle: Vehicle }) {
                 <PercentSquare className="h-4 w-4" /> {discount}
               </Badge>
             )}
-            <Badge className={cn("absolute top-2 right-2 flex items-center gap-1", className)}>
-                {icon} {text}
-            </Badge>
+            {text && icon && (
+                <Badge className={cn("absolute top-2 right-2 flex items-center gap-1", className)}>
+                    {icon} {text}
+                </Badge>
+            )}
           </div>
        </Link>
       <CardHeader>
@@ -244,6 +252,3 @@ function FeaturedVehicleCard({ vehicle }: { vehicle: Vehicle }) {
     </Card>
   );
 }
-
-    
-    
