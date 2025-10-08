@@ -172,7 +172,9 @@ export default function Home() {
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <ServiceCard icon={<Car className="w-8 h-8"/>} title="Buy" description="Find your perfect car from our curated collection of new and pre-owned vehicles." />
+                <Link href="/buy">
+                  <ServiceCard icon={<Car className="w-8 h-8"/>} title="Buy" description="Find your perfect car from our curated collection of new and pre-owned vehicles." />
+                </Link>
                 <ServiceCard icon={<Tag className="w-8 h-8"/>} title="Sell" description="Get a competitive, transparent offer for your car in minutes." />
                 <ServiceCard icon={<ArrowRightLeft className="w-8 h-8"/>} title="Swap" description="Trade in your current vehicle for a new one with ease." />
                 <ServiceCard icon={<Banknote className="w-8 h-8"/>} title="Finance" description="Explore flexible financing options tailored to your budget." />
@@ -256,7 +258,7 @@ export default function Home() {
           <AnimatedSection as="section" id="contact" className="py-16 md:py-24">
             <div className="container px-4">
               <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold tracking-tight text-primary">Feedback & Help</h2>
+                <h2 className="text-3xl font-bold tracking-tight text-primary">Feedback &amp; Help</h2>
                 <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
                   Have questions or feedback? We'd love to hear from you.
                 </p>
@@ -277,7 +279,7 @@ export default function Home() {
 
 function ServiceCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
   return (
-    <Card className="text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+    <Card className="text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl h-full">
       <CardHeader>
         <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit text-primary">
           {icon}
@@ -382,10 +384,3 @@ function TestimonialCard({ quote, author, avatar }: { quote: string; author: str
         </Card>
     );
 }
-
-
-    
-
-    
-
-    
