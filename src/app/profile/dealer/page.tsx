@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowLeft, Car, Building, User, Mail, Phone, Hash, FileText } from 'lucide-react';
+import { ArrowLeft, Car, Building, User, Mail, Phone, Hash, FileText, Map } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -15,9 +15,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { AnimatedSection } from '@/components/animated-section';
 import { Separator } from '@/components/ui/separator';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useState } from 'react';
 
 const dealerFormSchema = z.object({
   businessName: z.string().min(2, "Business name is required."),
+  country: z.string({ required_error: "Please select a country."}),
   businessAddress: z.string().min(10, "A valid business address is required."),
   taxId: z.string().min(5, "A valid tax ID or registration number is required."),
   contactPerson: z.string().min(2, "Contact person's name is required."),
@@ -28,14 +31,39 @@ const dealerFormSchema = z.object({
 
 type DealerFormValues = z.infer<typeof dealerFormSchema>;
 
+const countries = [
+    { value: 'canada', label: 'Canada' },
+    { value: 'china', label: 'China' },
+    { value: 'france', label: 'France' },
+    { value: 'germany', label: 'Germany' },
+    { value: 'italy', label: 'Italy' },
+    { value: 'japan', label: 'Japan' },
+    { value: 'nigeria', label: 'Nigeria' },
+    { value: 'south_africa', label: 'South Africa' },
+    { value: 'uk', label: 'United Kingdom' },
+    { value: 'usa', label: 'United States' },
+];
+
+const countrySpecifics: Record<string, { addressPlaceholder: string, taxIdLabel: string }> = {
+    usa: { addressPlaceholder: "123 Main Street, Anytown, USA 12345", taxIdLabel: "EIN / SSN" },
+    uk: { addressPlaceholder: "123 High Street, London, SW1A 0AA", taxIdLabel: "VAT / UTR Number" },
+    canada: { addressPlaceholder: "123 Yonge Street, Toronto, ON M5B 2H1", taxIdLabel: "Business Number (BN)" },
+    default: { addressPlaceholder: "Enter your full business address", taxIdLabel: "Tax ID / Registration Number" }
+};
+
+
 export default function DealerApplicationPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const [selectedCountry, setSelectedCountry] = useState('usa');
+  
+  const specifics = countrySpecifics[selectedCountry] || countrySpecifics.default;
 
   const form = useForm<DealerFormValues>({
     resolver: zodResolver(dealerFormSchema),
     defaultValues: {
       businessName: "",
+      country: "usa",
       businessAddress: "",
       taxId: "",
       contactPerson: "",
@@ -44,6 +72,11 @@ export default function DealerApplicationPage() {
       businessDescription: "",
     },
   });
+  
+  const handleCountryChange = (value: string) => {
+    setSelectedCountry(value);
+    form.setValue('country', value);
+  };
 
   const onSubmit = (data: DealerFormValues) => {
     console.log("Dealer Application Submitted:", data);
@@ -106,13 +139,33 @@ export default function DealerApplicationPage() {
                           </FormItem>
                         )}
                       />
+                       <FormField
+                          control={form.control}
+                          name="country"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="flex items-center gap-2"><Map className="w-4 h-4"/>Country</FormLabel>
+                               <Select onValueChange={handleCountryChange} defaultValue={field.value}>
+                                <FormControl>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Select the country of operation" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    {countries.map(c => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
                       <FormField
                         control={form.control}
                         name="businessAddress"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel className="flex items-center gap-2"><FileText className="w-4 h-4"/>Business Address</FormLabel>
-                            <FormControl><Input placeholder="123 Main Street, Anytown, USA" {...field} /></FormControl>
+                            <FormControl><Input placeholder={specifics.addressPlaceholder} {...field} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -122,7 +175,7 @@ export default function DealerApplicationPage() {
                         name="taxId"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="flex items-center gap-2"><Hash className="w-4 h-4"/>Tax ID / Registration Number</FormLabel>
+                            <FormLabel className="flex items-center gap-2"><Hash className="w-4 h-4"/>{specifics.taxIdLabel}</FormLabel>
                             <FormControl><Input placeholder="Enter your business identifier" {...field} /></FormControl>
                             <FormMessage />
                           </FormItem>
