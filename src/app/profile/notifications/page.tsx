@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -9,7 +10,7 @@ import { AnimatedSection } from '@/components/animated-section';
 import { useRouter } from 'next/navigation';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Separator } from '@/components/ui/separator';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const user = {
     displayName: "Demo User",
@@ -86,10 +87,13 @@ export default function NotificationsPage() {
                     <CardTitle>Notifications</CardTitle>
                     <CardDescription>Manage your notification settings.</CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-8">
-                    <div>
-                        <h3 className="font-semibold mb-4 flex items-center gap-2"><Megaphone className="w-5 h-5" /> Communication Preferences</h3>
-                        <div className="space-y-4">
+                  <CardContent>
+                    <Accordion type="multiple" defaultValue={['item-1', 'item-2']} className="w-full">
+                      <AccordionItem value="item-1">
+                        <AccordionTrigger>
+                            <h3 className="font-semibold flex items-center gap-2"><Megaphone className="w-5 h-5" /> Communication Preferences</h3>
+                        </AccordionTrigger>
+                        <AccordionContent className="space-y-4 pt-4">
                             <div className="flex items-center justify-between">
                                 <Label htmlFor="newsletter" className="flex flex-col gap-1">
                                     <span>Email Newsletter</span>
@@ -104,12 +108,13 @@ export default function NotificationsPage() {
                                 </Label>
                                 <Switch id="promotions" />
                             </div>
-                        </div>
-                    </div>
-                    <Separator />
-                     <div>
-                        <h3 className="font-semibold mb-4 flex items-center gap-2"><Bell className="w-5 h-5" /> Bidding Alerts</h3>
-                        <div className="space-y-4">
+                        </AccordionContent>
+                      </AccordionItem>
+                      <AccordionItem value="item-2">
+                        <AccordionTrigger>
+                            <h3 className="font-semibold flex items-center gap-2"><Bell className="w-5 h-5" /> Bidding Alerts</h3>
+                        </AccordionTrigger>
+                        <AccordionContent className="space-y-4 pt-4">
                             <div className="flex items-center justify-between">
                                 <Label htmlFor="new-bids" className="flex flex-col gap-1">
                                     <span>New Bids</span>
@@ -131,8 +136,9 @@ export default function NotificationsPage() {
                                 </Label>
                                 <Switch id="auction-ending" />
                             </div>
-                        </div>
-                    </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
                   </CardContent>
                 </Card>
               </AnimatedSection>
