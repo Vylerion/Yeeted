@@ -34,7 +34,7 @@ const options = [
     imageHint: 'car trade',
   },
   {
-    href: '#',
+    href: '/finance',
     icon: <Banknote className="w-10 h-10" />,
     title: 'Finance',
     description: 'Discover competitive financing solutions tailored for you. Our team of experts works with multiple lenders to secure the best rates and terms, regardless of your credit history. Get pre-approved in minutes.',
