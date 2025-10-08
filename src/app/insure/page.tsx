@@ -23,7 +23,7 @@ const vehicleDetailsSchema = z.object({
   make: z.string().min(2, "Make is required"),
   model: z.string().min(1, "Model is required"),
   year: z.coerce.number().min(1900).max(new Date().getFullYear() + 1),
-  value: z.coerce.number().min(500, "Value must be at least $500"),
+  value: z.coerce.number().min(500, "Value must be at least 500"),
 });
 
 type VehicleDetailsValues = z.infer<typeof vehicleDetailsSchema>;
@@ -44,6 +44,19 @@ const mockQuotes = {
     ]
 }
 
+const currencyMap: { [key: string]: string } = {
+    usa: '$',
+    uk: '£',
+    nigeria: '₦',
+    south_africa: 'R',
+    germany: '€',
+    japan: '¥',
+    canada: '$',
+    italy: '€',
+    china: '¥',
+    france: '€',
+};
+
 type Quote = { provider: string; logo: string; price: number; coverage: string };
 
 export default function InsurePage() {
@@ -57,6 +70,8 @@ export default function InsurePage() {
   const form = useForm<VehicleDetailsValues>({
     resolver: zodResolver(vehicleDetailsSchema),
   });
+  
+  const currencySymbol = currencyMap[country] || '$';
 
   const handleLocationSubmit = () => {
     if (!country) {
@@ -146,7 +161,7 @@ export default function InsurePage() {
                                         <FormItem><FormLabel>Year</FormLabel><FormControl><Input type="number" placeholder="e.g., 2023" {...field} /></FormControl><FormMessage /></FormItem>
                                     )} />
                                     <FormField control={form.control} name="value" render={({ field }) => (
-                                        <FormItem><FormLabel>Estimated Value ($)</FormLabel><FormControl><Input type="number" placeholder="e.g., 50000" {...field} /></FormControl><FormMessage /></FormItem>
+                                        <FormItem><FormLabel>Estimated Value ({currencySymbol})</FormLabel><FormControl><Input type="number" placeholder="e.g., 50000" {...field} /></FormControl><FormMessage /></FormItem>
                                     )} />
                                 </div>
                                 <Button type="submit" className="w-full" disabled={isLoading}>
@@ -189,7 +204,7 @@ export default function InsurePage() {
                                 </CardHeader>
                                 <CardContent className="flex-1 flex flex-col justify-between text-center">
                                     <div>
-                                        <p className="text-4xl font-bold">${quote.price}<span className="text-base font-normal text-muted-foreground">/mo</span></p>
+                                        <p className="text-4xl font-bold">{currencySymbol}{quote.price}<span className="text-base font-normal text-muted-foreground">/mo</span></p>
                                         <p className="text-muted-foreground mt-2">{quote.coverage} Coverage</p>
                                     </div>
                                     <Button className="mt-6 w-full">Select Plan</Button>
