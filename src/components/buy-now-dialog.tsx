@@ -70,7 +70,7 @@ export function BuyNowDialog({ vehicle, open, onOpenChange }: BuyNowDialogProps)
         <DialogFooter>
             <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
             <Button asChild>
-                <Link href={`/buy`}>
+                <Link href={`/purchase/${vehicle.id}`}>
                   <ShoppingCart className="mr-2 h-4 w-4" /> View Purchase Details
                 </Link>
             </Button>

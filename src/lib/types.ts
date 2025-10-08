@@ -15,6 +15,11 @@ export type Vehicle = {
     };
     dealerName?: string;
     dealerLocation?: string;
+    description?: string;
+    imageUrls?: string[];
+    mileage?: number;
+    year?: number;
+    serviceHistory?: { date: string; service: string; mileage: number }[];
+    discount?: string;
+    originalPrice?: string;
   };
-
-    
