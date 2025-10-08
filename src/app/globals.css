@@ -81,6 +81,13 @@
   body {
     @apply text-foreground transition-colors duration-300;
     background-color: hsl(var(--background));
-    background-image: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--background-end)));
+    background-image:
+      radial-gradient(at 27% 37%, hsla(var(--primary), 0.1) 0px, transparent 50%),
+      radial-gradient(at 97% 21%, hsla(210, 40%, 96.1%, 0.2) 0px, transparent 50%),
+      radial-gradient(at 52% 99%, hsla(var(--primary), 0.15) 0px, transparent 50%),
+      radial-gradient(at 10% 29%, hsla(210, 40%, 96.1%, 0.3) 0px, transparent 50%),
+      radial-gradient(at 97% 96%, hsla(var(--primary), 0.05) 0px, transparent 50%),
+      radial-gradient(at 33% 50%, hsla(210, 40%, 96.1%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 79% 53%, hsla(var(--primary), 0.1) 0px, transparent 50%);
   }
 }

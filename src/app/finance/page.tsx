@@ -22,16 +22,16 @@ import { ChinaForm } from '@/components/finance-forms/ChinaForm';
 import { FranceForm } from '@/components/finance-forms/FranceForm';
 
 const countries = [
-  { value: 'usa', label: 'United States' },
-  { value: 'uk', label: 'United Kingdom' },
-  { value: 'nigeria', label: 'Nigeria' },
-  { value: 'south_africa', label: 'South Africa' },
-  { value: 'germany', label: 'Germany' },
-  { value: 'japan', label: 'Japan' },
   { value: 'canada', label: 'Canada' },
-  { value: 'italy', label: 'Italy' },
   { value: 'china', label: 'China' },
   { value: 'france', label: 'France' },
+  { value: 'germany', label: 'Germany' },
+  { value: 'italy', label: 'Italy' },
+  { value: 'japan', label: 'Japan' },
+  { value: 'nigeria', label: 'Nigeria' },
+  { value: 'south_africa', label: 'South Africa' },
+  { value: 'uk', label: 'United Kingdom' },
+  { value: 'usa', label: 'United States' },
 ];
 
 export default function FinancePage() {
