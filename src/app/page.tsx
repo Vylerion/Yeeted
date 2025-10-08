@@ -29,6 +29,8 @@ const featuredVehicles: Vehicle[] = [
       price: '$89,990',
       status: 'For Sale',
       saleType: 'Buy Now',
+      dealerName: 'Future Motors',
+      dealerLocation: 'Palo Alto, CA',
   },
   {
       id: 'porsche-911-gt3-2024',
@@ -43,7 +45,9 @@ const featuredVehicles: Vehicle[] = [
           hasReserve: true,
           reservePrice: '$180,000',
           currentUser: 'Alex R.',
-      }
+      },
+      dealerName: 'Prestige Imports',
+      dealerLocation: 'Beverly Hills, CA',
   },
   {
       id: 'mustang-mach-e-2023',
@@ -53,6 +57,8 @@ const featuredVehicles: Vehicle[] = [
       price: '$45,995',
       status: 'Sold',
       saleType: 'Buy Now',
+      dealerName: 'All-American Auto',
+      dealerLocation: 'Detroit, MI',
   },
 ];
 

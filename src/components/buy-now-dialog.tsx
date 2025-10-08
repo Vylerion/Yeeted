@@ -1,5 +1,7 @@
+
 "use client";
 
+import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -9,10 +11,11 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from './ui/button';
-import { ShoppingCart, Car } from 'lucide-react';
+import { ShoppingCart, Store, MapPin } from 'lucide-react';
 import type { Vehicle } from '@/lib/types';
 import { Separator } from './ui/separator';
 import Link from 'next/link';
+import { AnimatedImage } from './animated-image';
 
 interface BuyNowDialogProps {
   vehicle: Vehicle | null;
@@ -27,9 +30,18 @@ export function BuyNowDialog({ vehicle, open, onOpenChange }: BuyNowDialogProps)
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold">Buy Now</DialogTitle>
+          <div className="relative aspect-video rounded-lg overflow-hidden mb-4">
+            <AnimatedImage
+              src={vehicle.imageSrc}
+              alt={vehicle.name}
+              data-ai-hint={vehicle.imageHint}
+              fill
+              className="object-cover"
+            />
+          </div>
+          <DialogTitle className="text-2xl font-bold">{vehicle.name}</DialogTitle>
           <DialogDescription>
-            You are about to purchase the <strong>{vehicle.name}</strong>.
+            You are about to purchase this vehicle.
           </DialogDescription>
         </DialogHeader>
         
@@ -40,10 +52,17 @@ export function BuyNowDialog({ vehicle, open, onOpenChange }: BuyNowDialogProps)
             </div>
             <Separator />
             <div className="flex items-center gap-3">
-                <Car className="w-5 h-5 text-muted-foreground"/>
+                <Store className="w-5 h-5 text-muted-foreground"/>
                 <div>
-                    <p className="text-xs text-muted-foreground">Vehicle Status</p>
-                    <p className="font-semibold text-sm">{vehicle.status}</p>
+                    <p className="text-xs text-muted-foreground">Dealer</p>
+                    <p className="font-semibold text-sm">{vehicle.dealerName}</p>
+                </div>
+            </div>
+             <div className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 text-muted-foreground"/>
+                <div>
+                    <p className="text-xs text-muted-foreground">Location</p>
+                    <p className="font-semibold text-sm">{vehicle.dealerLocation}</p>
                 </div>
              </div>
         </div>

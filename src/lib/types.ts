@@ -13,6 +13,8 @@ export type Vehicle = {
       reservePrice?: string;
       currentUser: string;
     };
+    dealerName?: string;
+    dealerLocation?: string;
   };
 
     
