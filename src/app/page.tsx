@@ -175,7 +175,9 @@ export default function Home() {
                 <Link href="/buy">
                   <ServiceCard icon={<Car className="w-8 h-8"/>} title="Buy" description="Find your perfect car from our curated collection of new and pre-owned vehicles." />
                 </Link>
-                <ServiceCard icon={<Tag className="w-8 h-8"/>} title="Sell" description="Get a competitive, transparent offer for your car in minutes." />
+                <Link href="/sell">
+                  <ServiceCard icon={<Tag className="w-8 h-8"/>} title="Sell" description="Get a competitive, transparent offer for your car in minutes." />
+                </Link>
                 <ServiceCard icon={<ArrowRightLeft className="w-8 h-8"/>} title="Swap" description="Trade in your current vehicle for a new one with ease." />
                 <ServiceCard icon={<Banknote className="w-8 h-8"/>} title="Finance" description="Explore flexible financing options tailored to your budget." />
                 <ServiceCard icon={<ShieldCheck className="w-8 h-8"/>} title="Insure" description="Protect your investment with our comprehensive insurance plans." />
