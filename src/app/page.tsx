@@ -76,7 +76,7 @@ export default function Home() {
     }
     
     if (vehicle.saleType === 'Bidding') {
-      window.location.href = `/bidding/${vehicle.id}`;
+      setSelectedBidVehicle(vehicle);
     } else if (vehicle.saleType === 'Buy Now') {
       setSelectedBuyVehicle(vehicle);
     }
@@ -390,5 +390,7 @@ function TestimonialCard({ quote, author, avatar }: { quote: string; author: str
         </Card>
     );
 }
+
+    
 
     
