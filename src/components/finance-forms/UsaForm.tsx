@@ -19,6 +19,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { User, Briefcase, FileText } from 'lucide-react';
+import Link from 'next/link';
 
 const usaFinanceFormSchema = z.object({
   fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
@@ -134,10 +135,12 @@ export function UsaForm() {
                     <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                   <div className="space-y-1 leading-none">
-                    <FormLabel>Consent to Credit Check</FormLabel>
+                    <FormLabel>Consent to Credit Check & Policies</FormLabel>
                     <FormMessage />
                     <p className="text-sm text-muted-foreground">
-                      By checking this box, you authorize AutoVerse and its lending partners to perform a credit check to process your application.
+                      By checking this box, you authorize a credit check and agree to our{' '}
+                      <Link href="/terms" className="underline hover:text-primary">Terms of Service</Link> and{' '}
+                      <Link href="/privacy" className="underline hover:text-primary">Privacy Policy</Link>.
                     </p>
                   </div>
                 </FormItem>

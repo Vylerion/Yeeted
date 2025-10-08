@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const formSchema = z.object({
   fullName: z.string().min(2),
@@ -52,9 +53,17 @@ export function JapanForm() {
             <FormField control={form.control} name="income" render={({ field }) => (<FormItem><FormLabel>年収 (円)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
             <FormField control={form.control} name="loanAmount" render={({ field }) => (<FormItem><FormLabel>希望融資額 (円)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
             <FormField control={form.control} name="consent" render={({ field }) => (
-                <FormItem className="flex items-center space-x-2">
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
                   <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
-                  <FormLabel>信用情報機関への照会に同意します。</FormLabel>
+                  <div>
+                    <FormLabel>同意とポリシー</FormLabel>
+                    <FormMessage />
+                    <p className="text-sm text-muted-foreground">
+                        このボックスにチェックを入れることにより、信用情報機関への照会に同意し、当社の{' '}
+                        <Link href="/terms" className="underline hover:text-primary">利用規約</Link> と{' '}
+                        <Link href="/privacy" className="underline hover:text-primary">プライバシーポリシー</Link>に同意したことになります。
+                    </p>
+                  </div>
                 </FormItem>
             )} />
             <Button type="submit">申し込む</Button>

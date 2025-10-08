@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const formSchema = z.object({
   fullName: z.string().min(2),
@@ -50,9 +51,17 @@ export function GermanyForm() {
             <FormField control={form.control} name="income" render={({ field }) => (<FormItem><FormLabel>Monatliches Einkommen (EUR)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
             <FormField control={form.control} name="loanAmount" render={({ field }) => (<FormItem><FormLabel>Darlehensbetrag (EUR)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
             <FormField control={form.control} name="schufaConsent" render={({ field }) => (
-                <FormItem className="flex items-center space-x-2">
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
                   <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
-                  <FormLabel>Ich stimme einer SCHUFA-Prüfung zu.</FormLabel>
+                  <div>
+                    <FormLabel>Zustimmung & Richtlinien</FormLabel>
+                    <FormMessage />
+                    <p className="text-sm text-muted-foreground">
+                        Indem Sie dieses Kästchen ankreuzen, stimmen Sie einer SCHUFA-Prüfung zu und akzeptieren unsere{' '}
+                        <Link href="/terms" className="underline hover:text-primary">Nutzungsbedingungen</Link> und{' '}
+                        <Link href="/privacy" className="underline hover:text-primary">Datenschutzrichtlinie</Link>.
+                    </p>
+                  </div>
                 </FormItem>
             )} />
             <Button type="submit">Antrag Senden</Button>

@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const formSchema = z.object({
   fullName: z.string().min(2),
@@ -50,9 +51,17 @@ export function ItalyForm() {
             <FormField control={form.control} name="income" render={({ field }) => (<FormItem><FormLabel>Reddito Annuale (EUR)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
             <FormField control={form.control} name="loanAmount" render={({ field }) => (<FormItem><FormLabel>Importo del Prestito (EUR)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
             <FormField control={form.control} name="consent" render={({ field }) => (
-                <FormItem className="flex items-center space-x-2">
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
                   <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
-                  <FormLabel>Acconsento al trattamento dei dati.</FormLabel>
+                  <div>
+                    <FormLabel>Consenso e Normative</FormLabel>
+                    <FormMessage />
+                    <p className="text-sm text-muted-foreground">
+                        Selezionando questa casella, autorizzi il trattamento dei dati e accetti i nostri{' '}
+                        <Link href="/terms" className="underline hover:text-primary">Termini di Servizio</Link> e la{' '}
+                        <Link href="/privacy" className="underline hover:text-primary">Politica sulla Privacy</Link>.
+                    </p>
+                  </div>
                 </FormItem>
             )} />
             <Button type="submit">Invia Richiesta</Button>

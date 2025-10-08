@@ -12,6 +12,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { User, Briefcase, FileText } from 'lucide-react';
+import Link from 'next/link';
 
 const ukFinanceFormSchema = z.object({
   fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
@@ -77,8 +78,13 @@ export function UkForm() {
                 <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
                   <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                   <div className="space-y-1 leading-none">
-                    <FormLabel>Consent to Data Processing</FormLabel>
-                    <p className="text-sm text-muted-foreground">You agree to our terms and allow credit checks.</p>
+                    <FormLabel>Consent to Data Processing & Policies</FormLabel>
+                    <FormMessage />
+                    <p className="text-sm text-muted-foreground">
+                        By checking this box, you agree to our{' '}
+                        <Link href="/terms" className="underline hover:text-primary">Terms of Service</Link> and{' '}
+                        <Link href="/privacy" className="underline hover:text-primary">Privacy Policy</Link>, and allow credit checks.
+                    </p>
                   </div>
                 </FormItem>
             )} />

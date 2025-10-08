@@ -12,6 +12,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { User, Briefcase, FileText } from 'lucide-react';
+import Link from 'next/link';
 
 const nigeriaFinanceFormSchema = z.object({
   fullName: z.string().min(2),
@@ -73,8 +74,13 @@ export function NigeriaForm() {
                 <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
                   <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                   <div>
-                    <FormLabel>Consent</FormLabel>
-                    <p className="text-sm text-muted-foreground">You authorize a credit check.</p>
+                    <FormLabel>Consent & Policies</FormLabel>
+                    <FormMessage />
+                    <p className="text-sm text-muted-foreground">
+                        By checking this box, you authorize a credit check and agree to our{' '}
+                        <Link href="/terms" className="underline hover:text-primary">Terms of Service</Link> and{' '}
+                        <Link href="/privacy" className="underline hover:text-primary">Privacy Policy</Link>.
+                    </p>
                   </div>
                 </FormItem>
             )} />

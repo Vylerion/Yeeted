@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const formSchema = z.object({
   fullName: z.string().min(2),
@@ -50,9 +51,17 @@ export function ChinaForm() {
             <FormField control={form.control} name="income" render={({ field }) => (<FormItem><FormLabel>年收入 (人民币)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
             <FormField control={form.control} name="loanAmount" render={({ field }) => (<FormItem><FormLabel>贷款金额 (人民币)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
             <FormField control={form.control} name="consent" render={({ field }) => (
-                <FormItem className="flex items-center space-x-2">
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
                   <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
-                  <FormLabel>我同意征信查询。</FormLabel>
+                  <div>
+                    <FormLabel>同意征信与条款</FormLabel>
+                    <FormMessage />
+                    <p className="text-sm text-muted-foreground">
+                        勾选此框即表示您授权征信查询并同意我们的{' '}
+                        <Link href="/terms" className="underline hover:text-primary">服务条款</Link> 和{' '}
+                        <Link href="/privacy" className="underline hover:text-primary">隐私政策</Link>。
+                    </p>
+                  </div>
                 </FormItem>
             )} />
             <Button type="submit">提交申请</Button>
