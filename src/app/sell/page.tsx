@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, Car, Handshake } from 'lucide-react';
+import { ArrowLeft, Car, Handshake, Upload, Bot, DollarSign, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import {
   Form,
@@ -21,6 +21,11 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { AnimatedSection } from '@/components/animated-section';
+import { useState, useRef } from 'react';
+import { evaluatePrice, type EvaluatePriceOutput } from '@/ai/flows/evaluate-price-flow';
+import { SellPreviewDialog } from '@/components/sell-preview-dialog';
+import { Badge } from '@/components/ui/badge';
+
 
 const sellCarFormSchema = z.object({
   carName: z.string().min(2, { message: "Car name must be at least 2 characters." }),
@@ -29,13 +34,19 @@ const sellCarFormSchema = z.object({
   faults: z.string().optional(),
   serviceHistory: z.string().min(10, { message: "Please provide service history details (min. 10 characters)." }),
   mods: z.string().optional(),
+  images: z.array(z.string()).min(4, { message: "Please upload at least 4 images." }).max(4, { message: "You can upload a maximum of 4 images." }),
+  price: z.coerce.number().min(1, { message: "Please enter a valid price." }),
 });
 
-type SellCarFormValues = z.infer<typeof sellCarFormSchema>;
+export type SellCarFormValues = z.infer<typeof sellCarFormSchema>;
 
 export default function SellPage() {
   const { toast } = useToast();
-  
+  const [aiPrice, setAiPrice] = useState<EvaluatePriceOutput | null>(null);
+  const [isLoadingPrice, setIsLoadingPrice] = useState(false);
+  const [previewData, setPreviewData] = useState<SellCarFormValues | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const form = useForm<SellCarFormValues>({
     resolver: zodResolver(sellCarFormSchema),
     defaultValues: {
@@ -45,19 +56,54 @@ export default function SellPage() {
       faults: "",
       serviceHistory: "",
       mods: "",
+      images: [],
+      price: undefined,
     }
   });
 
+  const handleGetAiPrice = async () => {
+    const { carName, year } = form.getValues();
+    if (!carName || !year) {
+      toast({
+        variant: "destructive",
+        title: "Missing Information",
+        description: "Please enter the car name and year to get an AI price evaluation.",
+      });
+      return;
+    }
+    setIsLoadingPrice(true);
+    setAiPrice(null);
+    try {
+      const result = await evaluatePrice({ makeAndModel: carName, year });
+      setAiPrice(result);
+    } catch (error) {
+      console.error("Error evaluating price:", error);
+      toast({
+        variant: "destructive",
+        title: "AI Error",
+        description: "Could not fetch AI price evaluation. Please try again.",
+      });
+    } finally {
+      setIsLoadingPrice(false);
+    }
+  };
+  
   const onSubmit = (data: SellCarFormValues) => {
-    console.log(data);
+    setPreviewData(data);
+  };
+
+  const handleFinalSubmit = () => {
+    console.log("Final data submitted:", previewData);
     toast({
       title: "Listing Submitted!",
       description: "Your car details have been received. We'll be in touch shortly.",
     });
+    setPreviewData(null);
     form.reset();
-  };
+  }
 
   return (
+    <>
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center">
@@ -126,6 +172,49 @@ export default function SellPage() {
                         )}
                       />
                     </div>
+                    
+                    <FormField
+                      control={form.control}
+                      name="images"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Upload Images (min. 4)</FormLabel>
+                          <FormControl>
+                             <div>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  onClick={() => fileInputRef.current?.click()}
+                                >
+                                  <Upload className="mr-2 h-4 w-4" />
+                                  Select Images
+                                </Button>
+                                <Input
+                                  type="file"
+                                  ref={fileInputRef}
+                                  multiple
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={(e) => {
+                                      const files = Array.from(e.target.files || []);
+                                      const fileUrls = files.slice(0, 4).map(file => URL.createObjectURL(file));
+                                      field.onChange(fileUrls);
+                                  }}
+                                />
+                                <div className="mt-4 grid grid-cols-4 gap-4">
+                                  {field.value.map((url, index) => (
+                                    <div key={index} className="relative aspect-square">
+                                      <img src={url} alt={`Preview ${index + 1}`} className="w-full h-full object-cover rounded-md" />
+                                    </div>
+                                  ))}
+                                </div>
+                             </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
                     <FormField
                       control={form.control}
                       name="options"
@@ -178,6 +267,40 @@ export default function SellPage() {
                         </FormItem>
                       )}
                     />
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><Bot className="w-5 h-5" /> AI Price Evaluation</CardTitle>
+                        <CardDescription>Get a suggested price based on market data for similar vehicles.</CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <Button type="button" onClick={handleGetAiPrice} disabled={isLoadingPrice}>
+                          {isLoadingPrice && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                          Get AI Suggestion
+                        </Button>
+                        {aiPrice && (
+                          <div className="p-4 bg-muted rounded-lg space-y-2">
+                              <p className="text-lg font-bold">Suggested Price: <Badge variant="secondary">${aiPrice.suggestedPrice.toLocaleString()}</Badge></p>
+                              <p className="text-sm text-muted-foreground">{aiPrice.reasoning}</p>
+                          </div>
+                        )}
+                      </CardContent>
+                    </Card>
+
+                     <FormField
+                        control={form.control}
+                        name="price"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="flex items-center gap-2 text-lg"><DollarSign className="w-5 h-5"/> Your Listing Price</FormLabel>
+                            <FormControl>
+                              <Input type="number" placeholder="e.g., 45000" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
                     <Button type="submit">Get My Offer</Button>
                   </form>
                 </Form>
@@ -187,5 +310,12 @@ export default function SellPage() {
         </div>
       </main>
     </div>
+    <SellPreviewDialog 
+        data={previewData}
+        open={!!previewData}
+        onOpenChange={(isOpen) => !isOpen && setPreviewData(null)}
+        onConfirm={handleFinalSubmit}
+    />
+    </>
   );
 }
