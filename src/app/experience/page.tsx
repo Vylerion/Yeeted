@@ -77,7 +77,7 @@ const options = [
     ]
   },
   {
-    href: '#',
+    href: '/rent',
     icon: <KeyRound className="w-10 h-10" />,
     title: 'Rent / Lease',
     description: 'Flexible rental and leasing plans to fit your lifestyle. Whether you need a car for a weekend getaway or a long-term lease, we have a variety of options to suit your needs and budget. Drive a new car without the commitment.',
