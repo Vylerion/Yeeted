@@ -4,12 +4,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Car, KeyRound, Calendar, Gauge, Users, CheckCircle, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Car, KeyRound, Calendar, Gauge, Users, CheckCircle, HelpCircle, Star, Gem, PercentSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatedSection } from '@/components/animated-section';
 import { Footer } from '@/components/footer';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 const rentalCars = [
     {
@@ -49,6 +51,51 @@ const rentalCars = [
         imageHint: 'electric truck'
     },
 ];
+
+const luxuryRentals = [
+    {
+        name: 'Porsche 911 GT3',
+        price: '$450/day',
+        type: 'Sports Car',
+        seats: 2,
+        range: '300 miles',
+        imageUrl: '/images/porsche-911.jpg',
+        imageHint: 'sports car'
+    },
+    {
+        name: 'Audi e-tron GT',
+        price: '$380/day',
+        type: 'Grand Tourer',
+        seats: 4,
+        range: '238 miles',
+        imageUrl: '/images/audi-etron-gt.jpg',
+        imageHint: 'luxury electric'
+    }
+];
+
+const affordableRentals = [
+     {
+        name: 'Nissan Leaf',
+        price: '$65/day',
+        originalPrice: '$75/day',
+        discount: '15% Off',
+        type: 'Hatchback',
+        seats: 5,
+        range: '212 miles',
+        imageUrl: 'https://picsum.photos/seed/1/800/600',
+        imageHint: 'electric hatchback'
+    },
+    {
+        name: 'Chevy Bolt EV',
+        price: '$70/day',
+        type: 'Hatchback',
+        seats: 5,
+        range: '259 miles',
+        imageUrl: 'https://picsum.photos/seed/2/800/600',
+        imageHint: 'compact electric'
+    }
+];
+
 
 const faqs = [
   {
@@ -159,44 +206,81 @@ export default function RentPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {rentalCars.map((car) => (
-                       <Card key={car.name} className="overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-xl">
-                          <div className="relative aspect-video">
-                            <Image
-                              src={car.imageUrl}
-                              alt={car.name}
-                              data-ai-hint={car.imageHint}
-                              fill
-                              className="object-cover"
-                            />
-                          </div>
-                          <CardHeader>
-                            <CardTitle>{car.name}</CardTitle>
-                            <CardDescription>{car.type}</CardDescription>
-                          </CardHeader>
-                          <CardContent className="flex-1 space-y-4">
-                              <p className="text-2xl font-bold text-primary">{car.price}</p>
-                               <div className="flex justify-between text-sm text-muted-foreground">
-                                  <div className="flex items-center gap-2">
-                                      <Users className="w-4 h-4" />
-                                      <span>{car.seats} Seats</span>
-                                  </div>
-                                  <div className="flex items-center gap-2">
-                                      <Gauge className="w-4 h-4" />
-                                      <span>{car.range}</span>
-                                  </div>
-                              </div>
-                          </CardContent>
-                          <CardContent>
-                            <Button className="w-full">Book Now</Button>
-                          </CardContent>
-                        </Card>
+                       <RentalCarCard key={car.name} car={car} />
                     ))}
                 </div>
             </div>
         </AnimatedSection>
+
+        {/* Tiers Section */}
+        <AnimatedSection as="section" id="rental-tiers" className="py-16 md:py-24">
+            <div className="container px-4">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold tracking-tight text-primary">Rental Tiers</h2>
+                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                        Find the perfect tier to match your needs and budget.
+                    </p>
+                </div>
+                <div className="grid md:grid-cols-3 gap-8">
+                    <TierCard
+                        icon={<Car className="w-8 h-8" />}
+                        title="Standard"
+                        description="Reliable and efficient vehicles, perfect for daily commuting and city driving."
+                        features={['200 miles/day', 'Basic Insurance', '24/7 Roadside Assistance']}
+                    />
+                    <TierCard
+                        icon={<Star className="w-8 h-8" />}
+                        title="Premium"
+                        description="Comfortable and stylish sedans and SUVs with advanced features for a better driving experience."
+                        features={['250 miles/day', 'Comprehensive Insurance', 'Priority Support']}
+                    />
+                    <TierCard
+                        icon={<Gem className="w-8 h-8" />}
+                        title="Luxury"
+                        description="Experience the best in performance and luxury with our high-end sports cars and executive vehicles."
+                        features={['Unlimited Mileage', 'Premium Insurance', 'Concierge Service']}
+                    />
+                </div>
+            </div>
+        </AnimatedSection>
+
+        {/* Luxury Rentals Section */}
+        <AnimatedSection as="section" id="luxury-rentals" className="py-16 md:py-24 bg-card">
+            <div className="container px-4">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold tracking-tight text-primary">The Luxury Collection</h2>
+                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                        Indulge in an unforgettable driving experience.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    {luxuryRentals.map((car) => (
+                       <RentalCarCard key={car.name} car={car} />
+                    ))}
+                </div>
+            </div>
+        </AnimatedSection>
+
+        {/* Affordable Rentals Section */}
+        <AnimatedSection as="section" id="affordable-rentals" className="py-16 md:py-24">
+            <div className="container px-4">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold tracking-tight text-primary">Affordable Daily Drivers</h2>
+                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                        Great value without compromising on quality. Perfect for your daily needs.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    {affordableRentals.map((car) => (
+                       <RentalCarCard key={car.name} car={car} />
+                    ))}
+                </div>
+            </div>
+        </AnimatedSection>
+
         
         {/* FAQ Section */}
-        <AnimatedSection as="section" id="faq" className="py-16 md:py-24">
+        <AnimatedSection as="section" id="faq" className="py-16 md:py-24 bg-card">
              <div className="container px-4 max-w-4xl mx-auto">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold tracking-tight text-primary">Frequently Asked Questions</h2>
@@ -227,4 +311,87 @@ export default function RentPage() {
       <Footer />
     </div>
   );
+}
+
+type RentalCar = {
+    name: string;
+    price: string;
+    type: string;
+    seats: number;
+    range: string;
+    imageUrl: string;
+    imageHint: string;
+    discount?: string;
+    originalPrice?: string;
+}
+
+function RentalCarCard({ car }: { car: RentalCar }) {
+    return (
+        <Card className="overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-xl group">
+            <div className="relative aspect-video">
+                <Image
+                    src={car.imageUrl}
+                    alt={car.name}
+                    data-ai-hint={car.imageHint}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {car.discount && (
+                    <Badge variant="destructive" className="absolute top-2 left-2 flex items-center gap-1">
+                        <PercentSquare className="h-4 w-4" /> {car.discount}
+                    </Badge>
+                )}
+            </div>
+            <CardHeader>
+                <CardTitle>{car.name}</CardTitle>
+                <CardDescription>{car.type}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1 space-y-4">
+                <div className="flex items-baseline gap-2">
+                    <p className="text-2xl font-bold text-primary">{car.price}</p>
+                    {car.originalPrice && <p className="text-sm text-muted-foreground line-through">{car.originalPrice}</p>}
+                </div>
+                <div className="flex justify-between text-sm text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                        <Users className="w-4 h-4" />
+                        <span>{car.seats} Seats</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Gauge className="w-4 h-4" />
+                        <span>{car.range}</span>
+                    </div>
+                </div>
+            </CardContent>
+            <CardContent>
+                <Button className="w-full">Book Now</Button>
+            </CardContent>
+        </Card>
+    );
+}
+
+function TierCard({ icon, title, description, features }: { icon: React.ReactNode, title: string, description: string, features: string[] }) {
+    return (
+        <Card className="flex flex-col items-center text-center p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 h-full">
+            <div className="text-primary bg-primary/10 p-4 rounded-full mb-4">
+                {icon}
+            </div>
+            <CardHeader className="p-0">
+                <CardTitle className="text-2xl">{title}</CardTitle>
+                <CardDescription className="mt-2">{description}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1 flex flex-col justify-between p-0 mt-6 w-full">
+                <ul className="space-y-3 text-left">
+                    {features.map(feature => (
+                        <li key={feature} className="flex items-center gap-3">
+                            <CheckCircle className="w-5 h-5 text-green-500" />
+                            <span className="text-muted-foreground">{feature}</span>
+                        </li>
+                    ))}
+                </ul>
+                <Button className="w-full mt-6" variant={title === 'Standard' ? 'outline' : 'default'}>
+                    Choose {title}
+                </Button>
+            </CardContent>
+        </Card>
+    );
 }
