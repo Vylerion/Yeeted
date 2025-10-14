@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { ArrowLeft, Car, KeyRound, Calendar, Gauge, Users, CheckCircle, HelpCircle, Star, Gem, PercentSquare, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -97,7 +98,7 @@ const affordableRentals = [
 ];
 
 
-const faqs = [
+const masterFaqs = [
   {
     question: "What's required to rent a vehicle?",
     answer: "A valid driver's license, a major credit card in your name, and you must be 25 or older. It’s a simple, straightforward process designed to get you on the road quickly. International renters may need a passport and an international driving permit."
@@ -117,12 +118,39 @@ const faqs = [
   {
     question: "What happens in case of a breakdown?",
     answer: "Your peace of mind is paramount. All our vehicles are covered by 24/7 roadside assistance. In the rare event of an issue, help is just a phone call away. We'll handle everything, getting you a repair or a replacement vehicle swiftly."
+  },
+  {
+    question: "What is the condition of the rental vehicles?",
+    answer: "We maintain our fleet to the highest standards. Every vehicle undergoes a rigorous multi-point inspection and deep cleaning before each rental. You can expect a car that is in pristine, near-new condition, both mechanically and cosmetically."
+  },
+  {
+    question: "Can I add another driver to the rental agreement?",
+    answer: "Yes, you can add additional drivers to your rental agreement. They must also meet the minimum age and license requirements. A small daily fee may apply for each additional driver, ensuring everyone is fully insured and ready for the journey."
+  },
+  {
+    question: "What is your cancellation policy?",
+    answer: "We understand that plans can change. We offer free cancellations up to 48 hours before your scheduled pickup time. Cancellations within 48 hours may be subject to a small administrative fee. Our goal is to be as flexible as possible."
+  },
+  {
+    question: "Do the cars come with charging cables?",
+    answer: "Yes, every electric vehicle in our fleet comes equipped with the necessary charging cables for both standard home outlets (Level 1) and public charging stations (Level 2). We ensure you have everything you need to keep your EV powered up."
   }
 ];
 
 
 export default function RentPage() {
   const router = useRouter();
+  const [displayedFaqs, setDisplayedFaqs] = useState(masterFaqs.slice(0, 5));
+
+  const handleAccordionChange = () => {
+    // Check if there are more questions to show
+    if (displayedFaqs.length < masterFaqs.length) {
+      const nextQuestionIndex = displayedFaqs.length;
+      // Add the next question from the master list
+      setDisplayedFaqs(prevFaqs => [...prevFaqs, masterFaqs[nextQuestionIndex]]);
+    }
+  };
+
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -296,8 +324,8 @@ export default function RentPage() {
                         Everything you need to know to drive with confidence.
                     </p>
                 </div>
-                <Accordion type="single" collapsible className="w-full">
-                  {faqs.map((faq, index) => (
+                <Accordion type="single" collapsible className="w-full" onValueChange={handleAccordionChange}>
+                  {displayedFaqs.map((faq, index) => (
                     <AccordionItem key={index} value={`item-${index}`}>
                       <AccordionTrigger className="text-lg text-left">
                         <div className="flex items-center gap-4">
@@ -404,3 +432,5 @@ function TierCard({ icon, title, bestFor, description, features, isFeatured = fa
         </Card>
     );
 }
+
+    
