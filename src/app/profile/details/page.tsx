@@ -12,11 +12,18 @@ import { Label } from '@/components/ui/label';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
 
 const user = {
     displayName: "Demo User",
     email: "demo.user@example.com",
-    photoURL: "https://i.pravatar.cc/150?u=a042581f4e29026704d"
+    photoURL: "https://i.pravatar.cc/150?u=a042581f4e29026704d",
+    phoneNumber: "555-123-4567",
+    address: "123 Auto Lane",
+    city: "Carson",
+    state: "CA",
+    zip: "90745",
+    country: "USA"
 }
 
 export default function ProfileDetailsPage() {
@@ -25,10 +32,23 @@ export default function ProfileDetailsPage() {
 
   const [displayName, setDisplayName] = useState('');
   const [photoURL, setPhotoURL] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [state, setState] = useState('');
+  const [zip, setZip] = useState('');
+  const [country, setCountry] = useState('');
+
 
   useEffect(() => {
     setDisplayName(user.displayName || '');
     setPhotoURL(user.photoURL || '');
+    setPhoneNumber(user.phoneNumber || '');
+    setAddress(user.address || '');
+    setCity(user.city || '');
+    setState(user.state || '');
+    setZip(user.zip || '');
+    setCountry(user.country || '');
   }, []);
 
   const handleSaveChanges = async () => {
@@ -104,19 +124,56 @@ export default function ProfileDetailsPage() {
                     <CardTitle>Profile Details</CardTitle>
                     <CardDescription>Update your personal information.</CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="name">Name</Label>
-                      <Input id="name" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+                  <CardContent className="space-y-6">
+                    <div className="space-y-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="name">Name</Label>
+                          <Input id="name" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="email">Email</Label>
+                          <Input id="email" type="email" value={user.email ?? ''} disabled />
+                        </div>
+                         <div className="space-y-2">
+                          <Label htmlFor="avatar">Avatar URL</Label>
+                          <Input id="avatar" value={photoURL} onChange={(e) => setPhotoURL(e.target.value)} />
+                        </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email</Label>
-                      <Input id="email" type="email" value={user.email ?? ''} disabled />
+
+                    <Separator />
+
+                    <div>
+                        <h3 className="text-lg font-semibold mb-4">Contact Information</h3>
+                        <div className="space-y-4">
+                            <div className="space-y-2">
+                                <Label htmlFor="phone">Phone Number</Label>
+                                <Input id="phone" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} />
+                            </div>
+                             <div className="space-y-2">
+                                <Label htmlFor="address">Address</Label>
+                                <Input id="address" value={address} onChange={(e) => setAddress(e.target.value)} />
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div className="space-y-2 lg:col-span-2">
+                                    <Label htmlFor="city">City</Label>
+                                    <Input id="city" value={city} onChange={(e) => setCity(e.target.value)} />
+                                </div>
+                                 <div className="space-y-2">
+                                    <Label htmlFor="state">State</Label>
+                                    <Input id="state" value={state} onChange={(e) => setState(e.target.value)} />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="zip">ZIP Code</Label>
+                                    <Input id="zip" value={zip} onChange={(e) => setZip(e.target.value)} />
+                                </div>
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="country">Country</Label>
+                                <Input id="country" value={country} onChange={(e) => setCountry(e.target.value)} />
+                            </div>
+                        </div>
                     </div>
-                     <div className="space-y-2">
-                      <Label htmlFor="avatar">Avatar URL</Label>
-                      <Input id="avatar" value={photoURL} onChange={(e) => setPhotoURL(e.target.value)} />
-                    </div>
+                    
                     <Button onClick={handleSaveChanges}>Save Changes</Button>
                   </CardContent>
                 </Card>
