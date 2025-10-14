@@ -70,8 +70,8 @@ export default function Home() {
 
   const handleCardButtonClick = (vehicle: Vehicle) => {
     if (vehicle.status === 'Sold') {
-      const page = vehicle.saleType === 'Bidding' ? 'bidding' : 'purchase';
-      window.location.href = `/${page}/${vehicle.id}`;
+      const page = vehicle.saleType === 'Bidding' ? `/bidding/${vehicle.id}` : `/purchase/${vehicle.id}`;
+      window.location.href = page;
       return;
     }
     
@@ -185,7 +185,9 @@ export default function Home() {
                 <Link href="/insure">
                   <ServiceCard icon={<ShieldCheck className="w-8 h-8"/>} title="Insure" description="Protect your investment with our comprehensive insurance plans." />
                 </Link>
-                <ServiceCard icon={<KeyRound className="w-8 h-8"/>} title="Rent / Lease" description="Enjoy the freedom of a car without the long-term commitment." />
+                <Link href="/rent">
+                  <ServiceCard icon={<KeyRound className="w-8 h-8"/>} title="Rent / Lease" description="Enjoy the freedom of a car without the long-term commitment." />
+                </Link>
               </div>
             </div>
           </AnimatedSection>
@@ -390,6 +392,8 @@ function TestimonialCard({ quote, author, avatar }: { quote: string; author: str
         </Card>
     );
 }
+
+    
 
     
 
