@@ -13,8 +13,9 @@ import { Footer } from '@/components/footer';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { RentalDialog, type RentalCar } from '@/components/rental-dialog';
 
-const rentalCars = [
+const rentalCars: RentalCar[] = [
     {
         name: 'Tesla Model 3',
         price: '$99/day',
@@ -53,7 +54,7 @@ const rentalCars = [
     },
 ];
 
-const luxuryRentals = [
+const luxuryRentals: RentalCar[] = [
     {
         name: 'Porsche 911 GT3',
         price: '$450/day',
@@ -74,7 +75,7 @@ const luxuryRentals = [
     }
 ];
 
-const affordableRentals = [
+const affordableRentals: RentalCar[] = [
      {
         name: 'Nissan Leaf',
         price: '$65/day',
@@ -141,6 +142,7 @@ const masterFaqs = [
 export default function RentPage() {
   const router = useRouter();
   const [displayedFaqs, setDisplayedFaqs] = useState(masterFaqs.slice(0, 5));
+  const [selectedCar, setSelectedCar] = useState<RentalCar | null>(null);
 
   const handleAccordionChange = () => {
     // Check if there are more questions to show
@@ -153,215 +155,215 @@ export default function RentPage() {
 
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-14 max-w-screen-2xl items-center">
-            <Button variant="ghost" size="icon" onClick={() => router.back()}>
-                <ArrowLeft className="h-4 w-4" />
-                <span className="sr-only">Back</span>
-            </Button>
-            <div className="flex-1 text-center">
-                <Link href="/" className="flex items-center gap-2 justify-center">
-                    <Car className="h-6 w-6 text-primary" />
-                    <span className="font-bold text-lg">AutoVerse</span>
-                </Link>
-            </div>
-            <div className="w-8"></div> {/* Spacer to balance header */}
-        </div>
-      </header>
+    <>
+      <div className="min-h-screen flex flex-col">
+        <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          <div className="container flex h-14 max-w-screen-2xl items-center">
+              <Button variant="ghost" size="icon" onClick={() => router.back()}>
+                  <ArrowLeft className="h-4 w-4" />
+                  <span className="sr-only">Back</span>
+              </Button>
+              <div className="flex-1 text-center">
+                  <Link href="/" className="flex items-center gap-2 justify-center">
+                      <Car className="h-6 w-6 text-primary" />
+                      <span className="font-bold text-lg">AutoVerse</span>
+                  </Link>
+              </div>
+              <div className="w-8"></div> {/* Spacer to balance header */}
+          </div>
+        </header>
 
-      <main className="flex-1">
-        {/* Hero Section */}
-        <AnimatedSection as="section" className="relative h-[50vh] flex items-center justify-center text-center text-white overflow-hidden">
-            <div className="absolute inset-0 bg-black/60 z-10" />
-            <Image
-                src="/images/car-rental.jpg"
-                alt="Keys to a rental car"
-                data-ai-hint="car rental keys"
-                fill
-                className="object-cover"
-                priority
-            />
-            <div className="relative z-20 container px-4">
-                <div className="bg-primary/80 backdrop-blur-sm p-4 rounded-full w-fit mx-auto mb-4">
-                    <KeyRound className="h-10 w-10 text-primary-foreground" />
-                </div>
-                <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Your Drive, Your Terms.</h1>
-                <p className="mt-4 text-lg md:text-2xl max-w-3xl mx-auto">Unlock the freedom of the open road without the burdens of ownership. Your perfect ride is just a few clicks away.</p>
-            </div>
-        </AnimatedSection>
-        
-        {/* How it works */}
-        <AnimatedSection as="section" id="how-it-works" className="py-16 md:py-24">
-             <div className="container px-4">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">Freedom in Three Simple Steps</h2>
-                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        We've designed a seamless experience to get you behind the wheel, hassle-free.
-                    </p>
-                </div>
-                <div className="grid md:grid-cols-3 gap-8 text-center">
-                    <div className="flex flex-col items-center">
-                        <div className="text-primary bg-primary/10 p-4 rounded-full mb-4">
-                            <Sparkles className="w-8 h-8" />
-                        </div>
-                        <h3 className="text-xl font-semibold">1. Discover Your Ride</h3>
-                        <p className="text-muted-foreground mt-2">Explore our curated collection of premium vehicles. Find the one that fits your mood, your trip, or your dream.</p>
-                    </div>
-                     <div className="flex flex-col items-center">
-                        <div className="text-primary bg-primary/10 p-4 rounded-full mb-4">
-                            <Calendar className="w-8 h-8" />
-                        </div>
-                        <h3 className="text-xl font-semibold">2. Define Your Journey</h3>
-                        <p className="text-muted-foreground mt-2">You're in control. Select a daily, weekly, or monthly plan. For ultimate flexibility, design a custom lease that fits your life.</p>
-                    </div>
-                     <div className="flex flex-col items-center">
-                        <div className="text-primary bg-primary/10 p-4 rounded-full mb-4">
-                            <CheckCircle className="w-8 h-8" />
-                        </div>
-                        <h3 className="text-xl font-semibold">3. Unlock and Drive</h3>
-                        <p className="text-muted-foreground mt-2">Book instantly online, pick up your sanitized, ready-to-go vehicle, and start your adventure. It's that simple.</p>
-                    </div>
-                </div>
-            </div>
-        </AnimatedSection>
+        <main className="flex-1">
+          {/* Hero Section */}
+          <AnimatedSection as="section" className="relative h-[50vh] flex items-center justify-center text-center text-white overflow-hidden">
+              <div className="absolute inset-0 bg-black/60 z-10" />
+              <Image
+                  src="/images/car-rental.jpg"
+                  alt="Keys to a rental car"
+                  data-ai-hint="car rental keys"
+                  fill
+                  className="object-cover"
+                  priority
+              />
+              <div className="relative z-20 container px-4">
+                  <div className="bg-primary/80 backdrop-blur-sm p-4 rounded-full w-fit mx-auto mb-4">
+                      <KeyRound className="h-10 w-10 text-primary-foreground" />
+                  </div>
+                  <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Your Drive, Your Terms.</h1>
+                  <p className="mt-4 text-lg md:text-2xl max-w-3xl mx-auto">Unlock the freedom of the open road without the burdens of ownership. Your perfect ride is just a few clicks away.</p>
+              </div>
+          </AnimatedSection>
+          
+          {/* How it works */}
+          <AnimatedSection as="section" id="how-it-works" className="py-16 md:py-24">
+               <div className="container px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl font-bold tracking-tight text-primary">Freedom in Three Simple Steps</h2>
+                      <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                          We've designed a seamless experience to get you behind the wheel, hassle-free.
+                      </p>
+                  </div>
+                  <div className="grid md:grid-cols-3 gap-8 text-center">
+                      <div className="flex flex-col items-center">
+                          <div className="text-primary bg-primary/10 p-4 rounded-full mb-4">
+                              <Sparkles className="w-8 h-8" />
+                          </div>
+                          <h3 className="text-xl font-semibold">1. Discover Your Ride</h3>
+                          <p className="text-muted-foreground mt-2">Explore our curated collection of premium vehicles. Find the one that fits your mood, your trip, or your dream.</p>
+                      </div>
+                       <div className="flex flex-col items-center">
+                          <div className="text-primary bg-primary/10 p-4 rounded-full mb-4">
+                              <Calendar className="w-8 h-8" />
+                          </div>
+                          <h3 className="text-xl font-semibold">2. Define Your Journey</h3>
+                          <p className="text-muted-foreground mt-2">You're in control. Select a daily, weekly, or monthly plan. For ultimate flexibility, design a custom lease that fits your life.</p>
+                      </div>
+                       <div className="flex flex-col items-center">
+                          <div className="text-primary bg-primary/10 p-4 rounded-full mb-4">
+                              <CheckCircle className="w-8 h-8" />
+                          </div>
+                          <h3 className="text-xl font-semibold">3. Unlock and Drive</h3>
+                          <p className="text-muted-foreground mt-2">Book instantly online, pick up your sanitized, ready-to-go vehicle, and start your adventure. It's that simple.</p>
+                      </div>
+                  </div>
+              </div>
+          </AnimatedSection>
 
 
-        {/* Featured Rentals Section */}
-        <AnimatedSection as="section" id="featured-rentals" className="py-16 md:py-24 bg-card">
-            <div className="container px-4">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">Popular Choices</h2>
-                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        See what other drivers are choosing. These top picks are ready for your next journey.
-                    </p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {rentalCars.map((car) => (
-                       <RentalCarCard key={car.name} car={car} />
+          {/* Featured Rentals Section */}
+          <AnimatedSection as="section" id="featured-rentals" className="py-16 md:py-24 bg-card">
+              <div className="container px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl font-bold tracking-tight text-primary">Popular Choices</h2>
+                      <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                          See what other drivers are choosing. These top picks are ready for your next journey.
+                      </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                      {rentalCars.map((car) => (
+                         <RentalCarCard key={car.name} car={car} onBookNow={() => setSelectedCar(car)} />
+                      ))}
+                  </div>
+              </div>
+          </AnimatedSection>
+
+          {/* Tiers Section */}
+          <AnimatedSection as="section" id="rental-tiers" className="py-16 md:py-24">
+              <div className="container px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl font-bold tracking-tight text-primary">Plans Designed for You</h2>
+                      <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                          Whether you need a car for a day or a year, we have a flexible plan that puts you in the driver's seat.
+                      </p>
+                  </div>
+                  <div className="grid md:grid-cols-3 gap-8">
+                      <TierCard
+                          icon={<Car className="w-8 h-8" />}
+                          title="Standard"
+                          bestFor="Everyday Efficiency"
+                          description="Reliable, efficient, and perfect for daily commutes or weekend errands."
+                          features={['Generous Mileage Allowance', 'Comprehensive Insurance', '24/7 Roadside Assistance']}
+                      />
+                      <TierCard
+                          icon={<Star className="w-8 h-8" />}
+                          title="Premium"
+                          bestFor="Elevated Comfort"
+                          description="Experience superior comfort and advanced features for business trips or family adventures."
+                          features={['Extended Mileage', 'Premium Insurance Coverage', 'Priority Customer Support']}
+                          isFeatured={true}
+                      />
+                      <TierCard
+                          icon={<Gem className="w-8 h-8" />}
+                          title="Luxury"
+                          bestFor="Ultimate Freedom & Performance"
+                          description="Indulge in high-end sports cars and executive vehicles. The drive of your dreams awaits."
+                          features={['Unlimited Mileage Option', 'Full-Coverage Premium Insurance', 'Personal Concierge Service']}
+                      />
+                  </div>
+              </div>
+          </AnimatedSection>
+
+          {/* Luxury Rentals Section */}
+          <AnimatedSection as="section" id="luxury-rentals" className="py-16 md:py-24 bg-card">
+              <div className="container px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl font-bold tracking-tight text-primary">The Luxury Collection</h2>
+                      <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                          Don't just drive, make a statement. Indulge in an unforgettable experience.
+                      </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                      {luxuryRentals.map((car) => (
+                         <RentalCarCard key={car.name} car={car} onBookNow={() => setSelectedCar(car)} />
+                      ))}
+                  </div>
+              </div>
+          </AnimatedSection>
+
+          {/* Affordable Rentals Section */}
+          <AnimatedSection as="section" id="affordable-rentals" className="py-16 md:py-24">
+              <div className="container px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl font-bold tracking-tight text-primary">Smart & Affordable Rides</h2>
+                      <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                          Exceptional value without compromise. Get the perfect car for your daily needs.
+                      </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                      {affordableRentals.map((car) => (
+                         <RentalCarCard key={car.name} car={car} onBookNow={() => setSelectedCar(car)} />
+                      ))}
+                  </div>
+              </div>
+          </AnimatedSection>
+
+          
+          {/* FAQ Section */}
+          <AnimatedSection as="section" id="faq" className="py-16 md:py-24 bg-card">
+               <div className="container px-4 max-w-4xl mx-auto">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl font-bold tracking-tight text-primary">Your Questions, Answered</h2>
+                      <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
+                          Everything you need to know to drive with confidence.
+                      </p>
+                  </div>
+                  <Accordion type="single" collapsible className="w-full" onValueChange={handleAccordionChange}>
+                    {displayedFaqs.map((faq, index) => (
+                      <AnimatedSection as={AccordionItem} key={index} value={`item-${index}`}>
+                        <AccordionTrigger className="text-lg text-left">
+                          <div className="flex items-center gap-4">
+                              <HelpCircle className="w-5 h-5 text-primary shrink-0" />
+                              <span>{faq.question}</span>
+                          </div>
+                        </AccordionTrigger>
+                        <AccordionContent className="text-base text-muted-foreground pl-11">
+                          {faq.answer}
+                        </AccordionContent>
+                      </AnimatedSection>
                     ))}
-                </div>
-            </div>
-        </AnimatedSection>
-
-        {/* Tiers Section */}
-        <AnimatedSection as="section" id="rental-tiers" className="py-16 md:py-24">
-            <div className="container px-4">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">Plans Designed for You</h2>
-                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        Whether you need a car for a day or a year, we have a flexible plan that puts you in the driver's seat.
-                    </p>
-                </div>
-                <div className="grid md:grid-cols-3 gap-8">
-                    <TierCard
-                        icon={<Car className="w-8 h-8" />}
-                        title="Standard"
-                        bestFor="Everyday Efficiency"
-                        description="Reliable, efficient, and perfect for daily commutes or weekend errands."
-                        features={['Generous Mileage Allowance', 'Comprehensive Insurance', '24/7 Roadside Assistance']}
-                    />
-                    <TierCard
-                        icon={<Star className="w-8 h-8" />}
-                        title="Premium"
-                        bestFor="Elevated Comfort"
-                        description="Experience superior comfort and advanced features for business trips or family adventures."
-                        features={['Extended Mileage', 'Premium Insurance Coverage', 'Priority Customer Support']}
-                        isFeatured={true}
-                    />
-                    <TierCard
-                        icon={<Gem className="w-8 h-8" />}
-                        title="Luxury"
-                        bestFor="Ultimate Freedom & Performance"
-                        description="Indulge in high-end sports cars and executive vehicles. The drive of your dreams awaits."
-                        features={['Unlimited Mileage Option', 'Full-Coverage Premium Insurance', 'Personal Concierge Service']}
-                    />
-                </div>
-            </div>
-        </AnimatedSection>
-
-        {/* Luxury Rentals Section */}
-        <AnimatedSection as="section" id="luxury-rentals" className="py-16 md:py-24 bg-card">
-            <div className="container px-4">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">The Luxury Collection</h2>
-                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        Don't just drive, make a statement. Indulge in an unforgettable experience.
-                    </p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {luxuryRentals.map((car) => (
-                       <RentalCarCard key={car.name} car={car} />
-                    ))}
-                </div>
-            </div>
-        </AnimatedSection>
-
-        {/* Affordable Rentals Section */}
-        <AnimatedSection as="section" id="affordable-rentals" className="py-16 md:py-24">
-            <div className="container px-4">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">Smart & Affordable Rides</h2>
-                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        Exceptional value without compromise. Get the perfect car for your daily needs.
-                    </p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {affordableRentals.map((car) => (
-                       <RentalCarCard key={car.name} car={car} />
-                    ))}
-                </div>
-            </div>
-        </AnimatedSection>
-
-        
-        {/* FAQ Section */}
-        <AnimatedSection as="section" id="faq" className="py-16 md:py-24 bg-card">
-             <div className="container px-4 max-w-4xl mx-auto">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-primary">Your Questions, Answered</h2>
-                    <p className="mt-4 text-lg max-w-2xl mx-auto text-muted-foreground">
-                        Everything you need to know to drive with confidence.
-                    </p>
-                </div>
-                <Accordion type="single" collapsible className="w-full" onValueChange={handleAccordionChange}>
-                  {displayedFaqs.map((faq, index) => (
-                    <AccordionItem key={index} value={`item-${index}`}>
-                      <AccordionTrigger className="text-lg text-left">
-                        <div className="flex items-center gap-4">
-                            <HelpCircle className="w-5 h-5 text-primary shrink-0" />
-                            <span>{faq.question}</span>
-                        </div>
-                      </AccordionTrigger>
-                      <AccordionContent className="text-base text-muted-foreground pl-11">
-                        {faq.answer}
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-             </div>
-        </AnimatedSection>
+                  </Accordion>
+               </div>
+          </AnimatedSection>
 
 
-      </main>
-      <Footer />
-    </div>
+        </main>
+        <Footer />
+      </div>
+      <RentalDialog 
+        car={selectedCar} 
+        open={!!selectedCar} 
+        onOpenChange={(isOpen) => !isOpen && setSelectedCar(null)} 
+      />
+    </>
   );
 }
 
-type RentalCar = {
-    name: string;
-    price: string;
-    type: string;
-    seats: number;
-    range: string;
-    imageUrl: string;
-    imageHint: string;
-    discount?: string;
-    originalPrice?: string;
+type RentalCarCardProps = {
+    car: RentalCar;
+    onBookNow: () => void;
 }
 
-function RentalCarCard({ car }: { car: RentalCar }) {
+function RentalCarCard({ car, onBookNow }: RentalCarCardProps) {
     return (
         <Card className="overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-xl group">
             <div className="relative aspect-video">
@@ -399,7 +401,7 @@ function RentalCarCard({ car }: { car: RentalCar }) {
                 </div>
             </CardContent>
             <CardContent>
-                <Button className="w-full">Book Now</Button>
+                <Button className="w-full" onClick={onBookNow}>Book Now</Button>
             </CardContent>
         </Card>
     );
