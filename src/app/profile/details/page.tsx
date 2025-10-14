@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const user = {
     displayName: "Demo User",
@@ -25,6 +26,19 @@ const user = {
     zip: "90745",
     country: "USA"
 }
+
+const countries = [
+    { value: 'canada', label: 'Canada' },
+    { value: 'china', label: 'China' },
+    { value: 'france', label: 'France' },
+    { value: 'germany', label: 'Germany' },
+    { value: 'italy', label: 'Italy' },
+    { value: 'japan', label: 'Japan' },
+    { value: 'nigeria', label: 'Nigeria' },
+    { value: 'south_africa', label: 'South Africa' },
+    { value: 'uk', label: 'United Kingdom' },
+    { value: 'usa', label: 'United States' },
+];
 
 export default function ProfileDetailsPage() {
   const router = useRouter();
@@ -169,7 +183,16 @@ export default function ProfileDetailsPage() {
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="country">Country</Label>
-                                <Input id="country" value={country} onChange={(e) => setCountry(e.target.value)} />
+                                <Select value={country.toLowerCase()} onValueChange={setCountry}>
+                                    <SelectTrigger id="country">
+                                        <SelectValue placeholder="Select a country" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {countries.map(country => (
+                                            <SelectItem key={country.value} value={country.value}>{country.label}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
                             </div>
                         </div>
                     </div>
