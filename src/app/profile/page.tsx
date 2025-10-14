@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -121,9 +122,9 @@ export default function ProfilePage() {
                       <h3 className="font-semibold text-lg mt-6">Recently Sold</h3>
                        <div className="flex items-center justify-between p-4 border rounded-lg">
                           <div className="flex items-center gap-4">
-                               <Image src="/images/jeep-wrangler.jpg" alt="Jeep Wrangler" data-ai-hint="offroad suv" width={100} height={50} className="rounded-md object-cover" />
+                               <Image src="/images/mustang-mach-e.jpg" alt="Ford Mustang Mach-E" data-ai-hint="electric suv" width={100} height={50} className="rounded-md object-cover" />
                               <div>
-                                  <h4 className="font-semibold">2021 Jeep Wrangler</h4>
+                                  <h4 className="font-semibold">2023 Ford Mustang Mach-E</h4>
                                   <p className="text-sm text-muted-foreground">Sold: June 2024</p>
                               </div>
                           </div>
