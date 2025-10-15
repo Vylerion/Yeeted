@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Globe, Wallet, Megaphone, Trash2, Palette, ShoppingCart, Tag, ShieldAlert, Store } from 'lucide-react';
+import { ArrowLeft, Car, User, Bell, CreditCard, Shield, Settings, LogOut, Globe, Wallet, Megaphone, Trash2, Palette, ShoppingCart, Tag, ShieldAlert, Store, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -14,6 +14,8 @@ import { Separator } from '@/components/ui/separator';
 import { ThemeCustomizer } from '@/components/theme-customizer';
 import { useRouter } from 'next/navigation';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { useState } from 'react';
+import { Input } from '@/components/ui/input';
 
 const user = {
     displayName: "Demo User",
@@ -23,6 +25,88 @@ const user = {
 
 export default function SettingsPage() {
     const router = useRouter();
+    const [searchQuery, setSearchQuery] = useState('');
+
+    const notificationItems = [
+        {
+            id: 'newsletter',
+            category: 'Communication',
+            icon: <Megaphone className="w-5 h-5" />,
+            label: 'Email Newsletter',
+            description: "Receive updates and news from AutoVerse.",
+            defaultChecked: true,
+        },
+        {
+            id: 'promotions',
+            category: 'Communication',
+            icon: <Megaphone className="w-5 h-5" />,
+            label: 'Promotional Offers',
+            description: "Get notified about special deals and offers.",
+            defaultChecked: false,
+        },
+        {
+            id: 'new-bids',
+            category: 'Bidding Alerts',
+            icon: <Settings className="w-5 h-5" />,
+            label: 'New Bids',
+            description: "Notify me when someone bids on an item I'm watching.",
+            defaultChecked: true,
+        },
+        {
+            id: 'bidding-wars',
+            category: 'Bidding Alerts',
+            icon: <Settings className="w-5 h-5" />,
+            label: 'Bidding Wars',
+            description: "Notify me when I am outbid.",
+            defaultChecked: true,
+        },
+        {
+            id: 'auction-ending',
+            category: 'Bidding Alerts',
+            icon: <Settings className="w-5 h-5" />,
+            label: 'Auction Ending Soon',
+            description: "Get a reminder before an auction ends.",
+            defaultChecked: false,
+        },
+        {
+            id: 'purchase-success',
+            category: 'Account Activity',
+            icon: <User className="w-5 h-5" />,
+            label: 'Successful Purchase',
+            description: "Notify me when a purchase is completed.",
+            defaultChecked: true,
+        },
+        {
+            id: 'item-sold',
+            category: 'Account Activity',
+            icon: <User className="w-5 h-5" />,
+            label: 'Item Sold',
+            description: "Notify me when an item I've listed is sold.",
+            defaultChecked: true,
+        },
+        {
+            id: 'new-login',
+            category: 'Account Activity',
+            icon: <User className="w-5 h-5" />,
+            label: 'New Login Alert',
+            description: "Get a security alert for new device logins.",
+            defaultChecked: false,
+        }
+    ];
+
+    const filteredNotifications = notificationItems.filter(item => 
+        item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    const groupedNotifications = filteredNotifications.reduce((acc, item) => {
+        if (!acc[item.category]) {
+            acc[item.category] = { icon: item.icon, items: [] };
+        }
+        acc[item.category].items.push(item);
+        return acc;
+    }, {} as Record<string, { icon: JSX.Element, items: typeof notificationItems }>);
+
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -137,84 +221,34 @@ export default function SettingsPage() {
                     {/* Notification Preferences */}
                     <div>
                       <h3 className="font-semibold mb-4 flex items-center gap-2"><Bell className="w-5 h-5" /> Notifications</h3>
-                      <Accordion type="multiple" defaultValue={['item-1']} className="w-full">
-                      <AccordionItem value="item-1">
-                        <AccordionTrigger>
-                            <h4 className="font-semibold flex items-center gap-2"><Megaphone className="w-5 h-5" /> Communication</h4>
-                        </AccordionTrigger>
-                        <AccordionContent className="space-y-4 pt-4">
-                            <div className="flex items-center justify-between">
-                                <Label htmlFor="newsletter" className="flex flex-col gap-1">
-                                    <span>Email Newsletter</span>
-                                    <span className="font-normal text-muted-foreground text-sm">Receive updates and news from AutoVerse.</span>
-                                </Label>
-                                <Switch id="newsletter" defaultChecked />
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <Label htmlFor="promotions" className="flex flex-col gap-1">
-                                    <span>Promotional Offers</span>
-                                    <span className="font-normal text-muted-foreground text-sm">Get notified about special deals and offers.</span>
-                                </Label>
-                                <Switch id="promotions" />
-                            </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-2">
-                        <AccordionTrigger>
-                            <h4 className="font-semibold flex items-center gap-2"><Settings className="w-5 h-5" /> Bidding Alerts</h4>
-                        </AccordionTrigger>
-                        <AccordionContent className="space-y-4 pt-4">
-                            <div className="flex items-center justify-between">
-                                <Label htmlFor="new-bids" className="flex flex-col gap-1">
-                                    <span>New Bids</span>
-                                    <span className="font-normal text-muted-foreground text-sm">Notify me when someone bids on an item I'm watching.</span>
-                                </Label>
-                                <Switch id="new-bids" defaultChecked />
-                            </div>
-                             <div className="flex items-center justify-between">
-                                <Label htmlFor="bidding-wars" className="flex flex-col gap-1">
-                                    <span>Bidding Wars</span>
-                                    <span className="font-normal text-muted-foreground text-sm">Notify me when I am outbid.</span>
-                                </Label>
-                                <Switch id="bidding-wars" defaultChecked />
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <Label htmlFor="auction-ending" className="flex flex-col gap-1">
-                                    <span>Auction Ending Soon</span>
-                                    <span className="font-normal text-muted-foreground text-sm">Get a reminder before an auction ends.</span>
-                                </Label>
-                                <Switch id="auction-ending" />
-                            </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-3">
-                        <AccordionTrigger>
-                            <h4 className="font-semibold flex items-center gap-2"><User className="w-5 h-5" /> Account Activity</h4>
-                        </AccordionTrigger>
-                        <AccordionContent className="space-y-4 pt-4">
-                            <div className="flex items-center justify-between">
-                                <Label htmlFor="purchase-success" className="flex flex-col gap-1">
-                                    <span className="flex items-center gap-2"><ShoppingCart className="w-4 h-4"/> Successful Purchase</span>
-                                    <span className="font-normal text-muted-foreground text-sm">Notify me when a purchase is completed.</span>
-                                </Label>
-                                <Switch id="purchase-success" defaultChecked />
-                            </div>
-                             <div className="flex items-center justify-between">
-                                <Label htmlFor="item-sold" className="flex flex-col gap-1">
-                                    <span className="flex items-center gap-2"><Tag className="w-4 h-4"/> Item Sold</span>
-                                    <span className="font-normal text-muted-foreground text-sm">Notify me when an item I've listed is sold.</span>
-                                </Label>
-                                <Switch id="item-sold" defaultChecked />
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <Label htmlFor="new-login" className="flex flex-col gap-1">
-                                    <span className="flex items-center gap-2"><ShieldAlert className="w-4 h-4"/> New Login Alert</span>
-                                    <span className="font-normal text-muted-foreground text-sm">Get a security alert for new device logins.</span>
-                                </Label>
-                                <Switch id="new-login" />
-                            </div>
-                        </AccordionContent>
-                      </AccordionItem>
+                        <div className="relative mb-4">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input 
+                                placeholder="Search notifications..." 
+                                className="pl-10"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                        </div>
+                      <Accordion type="multiple" defaultValue={Object.keys(groupedNotifications)} className="w-full">
+                        {Object.entries(groupedNotifications).map(([category, { icon, items }]) => (
+                             <AccordionItem key={category} value={category}>
+                                <AccordionTrigger>
+                                    <h4 className="font-semibold flex items-center gap-2">{icon} {category}</h4>
+                                </AccordionTrigger>
+                                <AccordionContent className="space-y-4 pt-4">
+                                    {items.map(item => (
+                                        <div key={item.id} className="flex items-center justify-between">
+                                            <Label htmlFor={item.id} className="flex flex-col gap-1">
+                                                <span className="flex items-center gap-2">{item.label}</span>
+                                                <span className="font-normal text-muted-foreground text-sm">{item.description}</span>
+                                            </Label>
+                                            <Switch id={item.id} defaultChecked={item.defaultChecked} />
+                                        </div>
+                                    ))}
+                                </AccordionContent>
+                             </AccordionItem>
+                        ))}
                     </Accordion>
                     </div>
 
@@ -240,3 +274,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    
